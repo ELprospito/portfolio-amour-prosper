@@ -1,7 +1,8 @@
-import "./globals.css";
+﻿import "./globals.css";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ProsperAI } from "@/components/layout/ProsperAI";
 
 export const metadata = {
   title: "ALAGBO Amour Prosper — Développeur & Créateur de produits numériques",
@@ -34,8 +35,10 @@ export default function RootLayout({
           <Navbar />
           <main className="relative pt-20 md:pt-32">{children}</main>
           <Footer />
+          <ProsperAI />
         </I18nProvider>
       </body>
     </html>
   );
 }
+

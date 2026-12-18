@@ -145,7 +145,7 @@ export function Contact() {
           </div>
 
           {sendError && <p role="alert" className="text-red-dim text-sm">{sendError}</p>}
-          <MagneticButton type="submit" className="w-full py-4 text-base font-medium text-void glass">
+          <MagneticButton type="submit" className="w-full py-4 text-base font-semibold !bg-[#D4AF37] !text-[#080808] border border-[#D4AF37] shadow-[0_0_22px_rgba(212,175,55,0.22)] hover:!bg-[#E7C65A] hover:shadow-[0_0_30px_rgba(212,175,55,0.38)] transition-all duration-300 disabled:opacity-60">
             {sending ? "Envoi en cours..." : t.contact.form.send}
           </MagneticButton>
         </form>
@@ -221,4 +221,5 @@ export function Contact() {
     </section>
   );
 }
+
 

@@ -180,3 +180,73 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   PROSPER AI — BLACK & GOLD THEME
+========================================= */
+
+.bpFabContainer {
+  background: #D4AF37 !important;
+  border: 2px solid #F0D77A !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45) !important;
+  transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+.bpFabContainer:hover {
+  transform: scale(1.07) !important;
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.65) !important;
+}
+
+.bpFabIcon {
+  color: #080808 !important;
+}
+
+.bpHeaderContainer {
+  background: #111111 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, .35) !important;
+}
+
+.bpHeaderContentTitle {
+  color: #D4AF37 !important;
+}
+
+.bpComposerContainer {
+  background: #111111 !important;
+  border-top: 1px solid rgba(212, 175, 55, .25) !important;
+}
+
+.bpComposerInput {
+  color: #FFFFFF !important;
+  background: #1B1B1B !important;
+}
+
+.bpComposerSendButton,
+.bpMessageBlocksButton {
+  background: #D4AF37 !important;
+  color: #080808 !important;
+  border: 1px solid #D4AF37 !important;
+  font-weight: 700 !important;
+}
+
+.bpComposerSendButton:hover,
+.bpMessageBlocksButton:hover {
+  background: #E7C65A !important;
+}
+
+.bpMessageBlocksBubble {
+  border-radius: 14px !important;
+}
+
+/* Responsive : téléphone et tablette */
+@media (max-width: 768px) {
+  .bpWebchat {
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+  }
+
+  .bpFabContainer {
+    box-shadow: 0 0 18px rgba(212, 175, 55, .45) !important;
+  }
+}
+
