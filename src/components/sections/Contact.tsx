@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -13,6 +13,8 @@ export function Contact() {
   const { dict } = useI18n();
   const t = dict;
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState<{
     name: string;
@@ -40,18 +42,33 @@ export function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
-    setSubmitted(true);
-    // mailto fonctionnel
-    const mailto =
-      `mailto:${site.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(
-        `De la part de ${form.name} (${form.email})\n\n${form.message}`
-      )}`;
-    window.location.href = mailto;
-    setForm({ name: "", email: "", subject: "", message: "" });
-    setTimeout(() => setSubmitted(false), 4000);
+    if (!validate() || sending) return;
+
+    setSending(true);
+    setSendError("");
+    setSubmitted(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) throw new Error(result.error || "Échec de l'envoi.");
+
+      setSubmitted(true);
+      setForm({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Erreur lors de l'envoi.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -127,8 +144,9 @@ export function Contact() {
             />
           </div>
 
+          {sendError && <p role="alert" className="text-red-dim text-sm">{sendError}</p>}
           <MagneticButton type="submit" className="w-full py-4 text-base font-medium text-void glass">
-            {t.contact.form.send}
+            {sending ? "Envoi en cours..." : t.contact.form.send}
           </MagneticButton>
         </form>
 
@@ -203,3 +221,4 @@ export function Contact() {
     </section>
   );
 }
+
