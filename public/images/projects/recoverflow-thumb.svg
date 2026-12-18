@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#08080b"/>
+  <rect x="100" y="100" width="600" height="250" rx="12" fill="#121218" stroke="#d6b36a" stroke-width="2"/>
+  <!-- Cercle de paiement -->
+  <circle cx="330" cy="190" r="60" fill="none" stroke="#d6b36a" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Flèches de relance -->
+  <path d="M300,150 L400,190" stroke="#d6b36a" stroke-width="2" opacity="0.7"/>
+  <path d="M400,190 L350,250" stroke="#d6b36a" stroke-width="2" opacity="0.7"/>
+  <!-- Checks -->
+  <circle cx="550" cy="150" r="30" fill="#d6b36a" opacity="0.8"/>
+  <text x="550" y="160" text-anchor="middle" fill="#08080b" font-size="20">✓</text>
+  <circle cx="550" cy="300" r="30" fill="#d6b36a" opacity="0.8"/>
+  <text x="550" y="310" text-anchor="middle" fill="#08080b" font-size="20">✓</text>
+  <text x="400" y="410" text-anchor="middle" fill="#aaa8b3" font-family="monospace" font-size="16">RECOVERFLOW</text>
+</svg>

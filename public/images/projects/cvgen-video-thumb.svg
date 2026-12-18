@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#08080b"/>
+  <rect x="100" y="100" width="600" height="250" rx="12" fill="#121218" stroke="#a78bfa" stroke-width="2"/>
+  <!-- Vidéo -->
+  <rect x="180" y="130" width="80" height="130" rx="8" fill="#a78bfa" opacity="0.8"/>
+  <rect x="300" y="130" width="80" height="130" rx="8" fill="#a78bfa" opacity="0.5"/>
+  <rect x="420" y="130" width="80" height="130" rx="8" fill="#a78bfa" opacity="0.8"/>
+  <!-- Flèches -->
+  <path d="M470,180 l40,0 l-40,40" stroke="#a78bfa" stroke-width="2" fill="none"/>
+  <text x="400" y="410" text-anchor="middle" fill="#aaa8b3" font-family="monospace" font-size="16">CVGEN VIDEO TOOL</text>
+</svg>

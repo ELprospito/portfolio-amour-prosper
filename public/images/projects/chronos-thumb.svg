@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#08080b"/>
+  <defs>
+    <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a3d5c"/>
+      <stop offset="100%" stop-color="#060a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ocean)"/>
+  <path d="M0,200 Q200,180 400,200 T800,180" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M0,280 Q200,260 400,280 T800,260" stroke="#34d399" stroke-width="2" fill="none" opacity="0.4"/>
+  <path d="M0,350 Q200,330 400,350 T800,330" stroke="#22d3ee" stroke-width="2" fill="none" opacity="0.3"/>
+  <rect x="150" y="80" width="500" height="250" rx="8" fill="#0a0a10" stroke="#14b8a6" stroke-width="1" opacity="0.8"/>
+  <circle cx="300" cy="150" r="4" fill="#2dd4bf"/>
+  <circle cx="400" cy="180" r="4" fill="#34d399"/>
+  <circle cx="500" cy="140" r="4" fill="#2dd4bf"/>
+  <circle cx="350" cy="220" r="4" fill="#34d399"/>
+  <circle cx="550" cy="230" r="4" fill="#2dd4bf"/>
+  <text x="400" y="420" text-anchor="middle" fill="#aaa8b3" font-family="monospace" font-size="16">CHRONOS</text>
+</svg>

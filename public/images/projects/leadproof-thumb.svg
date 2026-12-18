@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#08080b"/>
+  <rect x="100" y="100" width="600" height="250" rx="12" fill="#121218" stroke="#f43f5e" stroke-width="2"/>
+  <!-- Shield -->
+  <path d="M400,140 L400,180 Q450,200 450,260 L400,350 L350,260 Q350,200 400,180 Z" fill="none" stroke="#f43f5e" stroke-width="2"/>
+  <circle cx="400" cy="220" r="20" fill="#f43f5e" opacity="0.3"/>
+  <!-- Radar sweeps -->
+  <path d="M370,190 Q400,220 430,190" stroke="#f43f5e" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M360,200 Q400,240 440,200" stroke="#f43f5e" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M380,210 Q400,250 420,210" stroke="#f43f5e" stroke-width="1" fill="none" opacity="0.2"/>
+  <text x="400" y="410" text-anchor="middle" fill="#aaa8b3" font-family="monospace" font-size="16">LEADPROOF</text>
+</svg>

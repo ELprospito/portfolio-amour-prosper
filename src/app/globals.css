@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  ALAGBO Amour Prosper · Direction artistique                        */
+/*  Noir profond · anthracite · or champagne · violet électrique        */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Surfaces */
+  --color-void: #08080b;
+  --color-carbon: #121218;
+  --color-charcoal: #1a1a23;
+  --color-smoke: #242430;
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  /* Texte */
+  --color-pearl: #f5f3f8;
+  --color-mist: #aaa8b3;
+  --color-dim: #8a8794;
+
+  /* Accents */
+  --color-gold: #d6b36a;
+  --color-gold-soft: #e8d9b8;
+  --color-violet: #a78bfa;
+  --color-violet-soft: #c2b2f5;
+
+  /* Typographie (injectée par next/font) */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+/* ----------------------------- Base ------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-pearl);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(214, 179, 106, 0.25);
+  color: var(--color-gold-soft);
+}
+
+/* Scrollbar élégante */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(214, 179, 106, 0.4), rgba(167, 139, 250, 0.4));
+  border-radius: 8px;
+  border: 2px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(214, 179, 106, 0.7), rgba(167, 139, 250, 0.7));
+}
+
+/* Focus visible — accessibilité */
+:focus-visible {
+  outline: 2px solid var(--color-violet-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --------------------------- Utilitaires -------------------------- */
+
+@layer utilities {
+  /* Effet de verre */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(18, 18, 24, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradients de texte */
+  .text-gradient-gold {
+    background: linear-gradient(115deg, #e8d9b8 0%, #d6b36a 45%, #8a6d35 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(115deg, #e8d9b8 0%, #f5f3f8 40%, #c2b2f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Bordure dégradée subtile */
+  .border-glow {
+    position: relative;
+  }
+  .border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(214, 179, 106, 0.5), rgba(167, 139, 250, 0.35), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Grille futuriste */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px, 72px 72px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 75%);
+  }
+
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+    mask-image: linear-gradient(#000 55%, transparent 100%);
+  }
+
+  /* Zone centrale assombrie et épurée derrière le contenu */
+  .center-dark {
+    background: linear-gradient(180deg, rgba(8, 8, 11, 0.85) 0%, rgba(8, 8, 11, 0.7) 40%, rgba(8, 8, 11, 0.5) 100%);
+    position: relative;
+  }
+
+  .center-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(214, 179, 106, 0.08) 0%, transparent 50%);
+  }
+}
+
+/* Animation de flottement (orbes lumineux d'arrière-plan) */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
