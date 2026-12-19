@@ -6,55 +6,35 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 
 export function Experience() {
   const { dict } = useI18n();
-  const t = dict;
 
   return (
-    <section id="experience" className="relative pb-24 lg:pb-32 scroll-mt-24">
+    <section id="experience" className="relative scroll-mt-24 pb-24 lg:pb-32">
       <SectionHeader id="experience" index="04" />
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <div className="relative grid-cols-2 gap-12 md:grid-cols-1">
-          {/* Timeline vertical line */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-white/10 via-white/5 to-transparent opacity-60">
-            <div
-              className="absolute -left-1/2 -top-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[9px] font-black text-gold mb-4"
-            >
-              {t.experience.timeline[0].year}
-            </div>
-          </div>
 
-          {/* Timeline entries */}
-          {t.experience.timeline.map((entry, i) => (
-            <motion.div
-              key={entry.year}
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              className="flex items-start gap-4"
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <ol className="border-b border-white/[0.08]">
+          {dict.experience.timeline.map((entry, i) => (
+            <motion.li
+              key={entry.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: Math.min(i * 0.05, 0.2), ease: "easeOut" }}
+              className="grid gap-x-12 gap-y-2 border-t border-white/[0.08] py-8 md:grid-cols-[12rem_1fr]"
             >
-              {/* Year badge */}
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[9px] font-black text-void">
-                {entry.year}
+              <p className="font-mono text-sm text-gold">{entry.year}</p>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-pearl">
+                  {entry.title}
+                </h3>
+                <p className="mt-1 text-sm text-mist">{entry.role}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-dim md:text-base">
+                  {entry.description}
+                </p>
               </div>
-              <div className="w-px h-14 bg-gradient-to-b from-white/15 via-white/5 to-transparent ml-4" />
-
-              {/* Content */}
-              <div className="w-full">
-                <h4 className="text-lg font-display font-bold text-pearl">{entry.title}</h4>
-                <p className="text-sm text-mist mt-1">{entry.role}</p>
-                <div className="mt-3 space-y-2 text-dim text-sm">
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-dim"
-                  >
-                    {entry.description}
-                  </motion.p>
-                </div>
-              </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

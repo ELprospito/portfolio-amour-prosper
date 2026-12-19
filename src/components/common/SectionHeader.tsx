@@ -3,54 +3,41 @@
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 
+type SectionId = "about" | "skills" | "projects" | "experience" | "lab" | "contact";
+
 interface SectionHeaderProps {
-  id: "about" | "skills" | "projects" | "experience" | "lab" | "contact";
+  id: SectionId;
   index: string;
 }
 
-/**
- * En-tête de section éditorial : index (01), grande barre, titre, sous-titre.
- */
+/** En-tête de section : index, filet doré, titre, sous-titre. Gère son propre conteneur. */
 export function SectionHeader({ id, index }: SectionHeaderProps) {
   const { dict } = useI18n();
-  const titles: Record<string, { title: string; subtitle: string }> = {
-    about: { title: dict.about.title, subtitle: dict.about.subtitle },
-    skills: { title: dict.skills.title, subtitle: dict.skills.subtitle },
-    projects: { title: dict.projects.title, subtitle: dict.projects.subtitle },
-    experience: { title: dict.experience.title, subtitle: dict.experience.subtitle },
-    lab: { title: dict.lab.title, subtitle: dict.lab.subtitle },
-    contact: { title: dict.contact.title, subtitle: dict.contact.subtitle },
-  };
-  const entry = titles[id];
+  const entry = dict[id];
 
   return (
-    <div className="mb-16 scroll-mt-28">
-      <div className="mb-5 flex items-center gap-4">
-        <span
-          className="text-3xl font-display font-black text-violet-soft/70 tracking-tight"
-          aria-hidden="true"
-        >
-          {index}
-        </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-white/15 via-white/5 to-transparent" />
+    <div className="mx-auto mb-12 w-full max-w-6xl px-6 md:mb-16 md:px-10">
+      <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+        <span className="eyebrow">{index}</span>
+        <span className="h-px w-12 bg-gold/60" />
       </div>
       <motion.h2
         id={`${id}-heading`}
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="text-4xl md:text-5xl font-display font-bold tracking-tight text-pearl"
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="font-display text-4xl font-semibold tracking-tight text-pearl md:text-5xl"
       >
         {entry.title}
       </motion.h2>
       {entry.subtitle && (
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-4 text-lg text-mist max-w-2xl leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}
+          className="mt-4 max-w-2xl text-base leading-relaxed text-mist md:text-lg"
         >
           {entry.subtitle}
         </motion.p>

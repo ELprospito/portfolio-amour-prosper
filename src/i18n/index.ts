@@ -1,6 +1,6 @@
-﻿/**
- * Architecture i18n prête pour FR (par défaut) et EN.
- * Tous les textes du site passent par ce système — aucun texte "en dur" dans les composants.
+/**
+ * i18n FR (par défaut) / EN.
+ * Tous les textes du site passent par ce dictionnaire.
  */
 
 export type Locale = "fr" | "en";
@@ -9,6 +9,14 @@ export const locales: Locale[] = ["fr", "en"];
 
 export const dictionary = {
   fr: {
+    a11y: {
+      mainNav: "Navigation principale",
+      openMenu: "Ouvrir le menu",
+      closeMenu: "Fermer le menu",
+      language: "Langue",
+      backToTop: "Retour en haut",
+      home: "Accueil — ALAGBO Amour Prosper",
+    },
     nav: {
       home: "Accueil",
       about: "À propos",
@@ -18,64 +26,55 @@ export const dictionary = {
       lab: "Digital Lab",
       contact: "Contact",
     },
-    intro: {
-      loading: "Initialisation…",
-      name: "ALAGBO Amour Prosper",
-      tagline: "ELprospito",
-      skip: "Passer",
+    assistant: {
+      label: "Assistant IA · posez votre question",
     },
     hero: {
       headline: "Je transforme les idées en produits numériques.",
-      subhead: "Étudiant en deuxième année de Licence en Intelligence artificielle à IPNET Institute of Technology, je conçois des applications, explore les nouvelles technologies et développe mes propres produits numériques.",
-      availability: "Étudiant en IA · Créateur de projets",
+      subhead:
+        "Étudiant en deuxième année de Licence en Intelligence artificielle à IPNET Institute of Technology, je conçois des applications, explore les nouvelles technologies et développe mes propres produits numériques.",
+      badge: "Développeur · Créateur de produits numériques",
       ctaProjects: "Explorer mes projets",
       ctaContact: "Me contacter",
-      scrollHint: "Faire défiler",
+      currently: "En ce moment",
+    },
+    status: {
+      online: "En ligne",
+      landing: "Landing page publique",
+      experimental: "Expérimental",
+      development: "En développement",
     },
     about: {
       title: "À propos",
-      subtitle: "Construire aujourd'hui les solutions de demain.",
-      singleProject: "projet personnel",
-      multipleProjects: "projets personnels",
-      technologies: "technologies utilisées",
-      domains: "domaines explorés",
+      subtitle: "Un étudiant qui construit ses propres produits.",
+      description: [
+        "Je suis ALAGBO Amour Prosper, alias ELprospito. Étudiant en deuxième année de Licence en Intelligence artificielle à IPNET Institute of Technology, je construis des produits numériques en parallèle de mes études.",
+        "J'aime partir d'une idée, réfléchir à sa conception, développer une solution et la transformer progressivement en un produit utilisable.",
+        "Les projets présentés ici commencent en mars 2026 avec Chronos, une application d'analyse du littoral à partir d'images satellitaires. Ils se poursuivent avec des produits web : CVGen, RecoverFlow, un outil d'automatisation de vidéos, et LeadProof, actuellement en développement.",
+        "Chaque projet indique son statut réel : en ligne, landing page, expérimental ou en développement. Mon objectif est de continuer à apprendre et de construire mes propres produits.",
+      ],
+      education: "Formation",
+      educationValue: "Licence 2 · Intelligence artificielle",
+      school: "École",
+      schoolValue: "IPNET Institute of Technology",
+      projectsLabel: "projets présentés",
+      onlineLabel: "en ligne",
       philosophy: "Ma philosophie",
       philosophyDesc:
         "Apprendre, imaginer, construire et transformer les idées en solutions concrètes.",
-      description: [
-        "Je suis ALAGBO Amour Prosper, étudiant en informatique et passionné par le développement et l'innovation technologique.",
-        "J'aime partir d'une idée, réfléchir à sa conception, développer une solution et la transformer progressivement en un produit utilisable.",
-        "À travers mes projets personnels, j'explore le développement web, les plateformes SaaS, l'intelligence artificielle et l'automatisation.",
-        "Mon objectif est de continuer à apprendre, expérimenter et construire des produits numériques utiles.",
+      interestsLabel: "Centres d'intérêt",
+      interests: [
+        "Développement web",
+        "Plateformes SaaS",
+        "Intelligence artificielle",
+        "Automatisation",
+        "Analyse géospatiale",
       ],
-      stats: {
-        label: "Indicateurs",
-      },
     },
     skills: {
       title: "Compétences",
-      subtitle: "Outils, langages et domaines que je maîtrise",
-      categories: {
-        frontend: "Développement Frontend",
-        backend: "Développement Backend & API",
-        ai: "Intelligence Artificielle",
-        saas: "Création SaaS & Produits numériques",
-        automation: "Automatisation & Scripting",
-        devops: "Déploiement & Infrastructure",
-      },
-      items: {
-        html: { name: "HTML5", desc: "Sémantique, accessibilité, SEO" },
-        css: { name: "CSS3 / Tailwind", desc: "Design systems, animations, responsive" },
-        js: { name: "JavaScript / TypeScript", desc: "ESNext, patterns modernes, type-safety" },
-        react: { name: "React / Next.js", desc: "App Router, RSC, performance" },
-        python: { name: "Python", desc: "Automatisation, data, backends IA" },
-        php: { name: "PHP / Laravel", desc: "API robustes, architecture modulaire" },
-        node: { name: "Node.js", desc: "Services haute performance, workers" },
-        ai: { name: "IA / LLMs", desc: "RAG, agents, fine-tuning, prompts" },
-        automation: { name: "Automatisation", desc: "Workflows, CI/CD, scripting" },
-        saas: { name: "Création SaaS", desc: "De l'idée au MRR : auth, billing, multi-tenant" },
-        deploy: { name: "Déploiement", desc: "Vercel, Docker, K8s, serverless, edge" },
-      },
+      subtitle: "Les technologies que j'utilise dans mes projets",
+      note: "Chaque technologie est associée aux projets où je l'ai réellement utilisée.",
     },
     projects: {
       title: "Projets",
@@ -83,55 +82,8 @@ export const dictionary = {
       cta: "Découvrir le projet",
       demo: "Voir la démo",
       description: "Description détaillée",
-      comingSoon: "Détails bientôt disponibles",
+      comingSoon: "D'autres projets arrivent…",
       notFound: "Projet non trouvé",
-      featured: [
-        {
-          id: "cvgen",
-          name: "CVGen",
-          tagline: "Générateur intelligent de CV et lettres de motivation optimisés ATS",
-          description:
-            "Application SaaS complète : génération de CV/lettres par IA, optimisation mots-clés ATS, templates professionnels, export PDF, authentification, facturation Stripe. Stack : Next.js, React, TypeScript, Prisma, PostgreSQL, OpenAI, Tailwind, Vercel.",
-          tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI", "Stripe", "Tailwind"],
-          link: "https://cv-generator-gray-nine.vercel.app/",
-        },
-        {
-          id: "leadproof",
-          name: "LeadProof",
-          tagline: "Plateforme de fiabilité du parcours des prospects sur les sites web",
-          description:
-            "Outil B2B qui audite, trace et certifie le parcours utilisateur sur un site — détection de fuites, heatmaps, replay de sessions, scoring de fiabilité, rapports automatisés. Stack : Next.js, React, TypeScript, WebSockets, Canvas/WebGL, PostgreSQL, Vercel.",
-          tech: ["Next.js", "TypeScript", "WebSockets", "Canvas", "PostgreSQL", "Vercel"],
-          link: "",
-        },
-        {
-          id: "cvgen-video",
-          name: "CVGen Video Tool",
-          tagline: "Pipeline de création de vidéos d'actualités tech avec IA",
-          description:
-            "Workflow automatisé : veille tech → résumé IA → script → voix off (TTS) → montage vidéo → publication multi-plateformes. Orchestration par files d'attente, modèles de diffusion, API vidéo. Stack : Python, FastAPI, FFmpeg, Whisper, ElevenLabs, Celery, Redis, Docker.",
-          tech: ["Python", "FastAPI", "FFmpeg", "Whisper", "ElevenLabs", "Celery", "Redis", "Docker"],
-          link: "",
-        },
-        {
-          id: "recoverflow",
-          name: "Recoverflow",
-          tagline: "Expérience réelle — informations complémentaires à ajouter.",
-          description:
-            "Recherche des informations disponibles dans les fichiers et ressources du projet pour constituer la fiche complète.",
-          tech: [],
-          link: "",
-        },
-        {
-          id: "chronos",
-          name: "Chronos",
-          tagline: "Expérience réelle — informations complémentaires à ajouter.",
-          description:
-            "Analyse des informations disponibles dans les fichiers et ressources du projet pour constituer la fiche complète.",
-          tech: [],
-          link: "",
-        },
-      ],
     },
     experience: {
       title: "Parcours",
@@ -141,31 +93,43 @@ export const dictionary = {
           year: "2027 (prévu)",
           title: "LeadProof — Développement du produit",
           role: "Projet SaaS en développement",
-          description: "Conception d'une plateforme destinée à aider les entreprises à détecter les problèmes techniques qui empêchent leurs sites de recevoir correctement les demandes commerciales. Déploiement envisagé en janvier 2027.",
+          description:
+            "Conception d'une plateforme destinée à aider les entreprises à détecter les problèmes techniques qui empêchent leurs sites de recevoir correctement les demandes commerciales. Déploiement envisagé en janvier 2027.",
+        },
+        {
+          year: "Septembre 2026",
+          title: "CVGen Video Tool",
+          role: "Créateur & Développeur",
+          description:
+            "Outil personnel en ligne de commande, exécuté en local, qui automatise la création de vidéos courtes d'actualités technologiques.",
         },
         {
           year: "Juillet 2026",
           title: "CVGen — Générateur de CV IA",
           role: "Créateur & Développeur",
-          description: "Création et déploiement d'une plateforme de génération de CV et de lettres de motivation assistée par intelligence artificielle, avec une attention particulière à la compatibilité ATS.",
+          description:
+            "Création et déploiement d'une plateforme de génération de CV et de lettres de motivation assistée par intelligence artificielle, avec une attention particulière à la compatibilité ATS.",
         },
         {
           year: "Avril 2026",
           title: "RecoverFlow",
           role: "Créateur de projet",
-          description: "Développement d'un projet autour de la récupération des paiements échoués et de l'automatisation des relances.",
+          description:
+            "Développement d'un projet autour de la récupération des paiements échoués et de l'automatisation des relances.",
         },
         {
           year: "Mars 2026",
           title: "Chronos — Analyse du littoral",
           role: "Créateur & Développeur",
-          description: "Développement d'une application Python et Streamlit exploitant les images satellitaires Sentinel-2 pour analyser les contours du littoral et produire des visualisations géospatiales.",
+          description:
+            "Développement d'une application Python et Streamlit exploitant les images satellitaires Sentinel-2 pour analyser les contours du littoral et produire des visualisations géospatiales.",
         },
         {
           year: "En cours",
           title: "Licence 2 en Intelligence artificielle",
           role: "Étudiant — IPNET Institute of Technology",
-          description: "Formation en intelligence artificielle, programmation et conception de solutions technologiques.",
+          description:
+            "Formation en intelligence artificielle, programmation et conception de solutions technologiques.",
         },
       ],
     },
@@ -176,7 +140,8 @@ export const dictionary = {
         {
           id: "particles",
           name: "Champ de particules",
-          description: "Champ de particules animé en Canvas 2D, avec connexions lumineuses et interaction avec le curseur.",
+          description:
+            "Champ de particules animé en Canvas 2D, avec connexions lumineuses et interaction avec le curseur.",
         },
         {
           id: "grid3d",
@@ -186,7 +151,8 @@ export const dictionary = {
         {
           id: "ai-demo",
           name: "Démo IA locale",
-          description: "Mini-démo interactive à réponses prédéfinies autour du développement et de la technologie.",
+          description:
+            "Mini-démo interactive à réponses prédéfinies autour du développement et de la technologie.",
         },
       ],
       comingSoon: "D'autres expériences arrivent…",
@@ -224,13 +190,24 @@ export const dictionary = {
       socials: "Retrouvez-moi aussi sur :",
     },
     footer: {
+      tagline:
+        "Étudiant en intelligence artificielle, développeur et créateur de produits numériques.",
+      navigation: "Navigation",
       rights: "Tous droits réservés.",
       madeWith: "Construit avec",
       by: "par",
-      signature: "Built with curiosity, creativity & technology.",
+      signature: "Conçu et développé par ELprospito.",
     },
   },
   en: {
+    a11y: {
+      mainNav: "Main navigation",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      language: "Language",
+      backToTop: "Back to top",
+      home: "Home — ALAGBO Amour Prosper",
+    },
     nav: {
       home: "Home",
       about: "About",
@@ -240,120 +217,64 @@ export const dictionary = {
       lab: "Digital Lab",
       contact: "Contact",
     },
-    intro: {
-      loading: "Initializing…",
-      name: "ALAGBO Amour Prosper",
-      tagline: "ELprospito",
-      skip: "Skip",
+    assistant: {
+      label: "AI assistant · ask a question",
     },
     hero: {
       headline: "I turn ideas into digital products.",
-      subhead: "Second-year Artificial Intelligence student at IPNET Institute of Technology. I build applications, explore emerging technologies and develop my own digital products.",
-      availability: "AI Student · Digital Product Builder",
-      ctaProjects: "Explore Projects",
-      ctaContact: "Get in Touch",
-      scrollHint: "Scroll",
+      subhead:
+        "Second-year Artificial Intelligence student at IPNET Institute of Technology. I build applications, explore emerging technologies and develop my own digital products.",
+      badge: "Developer · Digital product builder",
+      ctaProjects: "Explore my projects",
+      ctaContact: "Get in touch",
+      currently: "Right now",
+    },
+    status: {
+      online: "Live",
+      landing: "Public landing page",
+      experimental: "Experimental",
+      development: "In development",
     },
     about: {
       title: "About",
-      subtitle: "Building tomorrow's solutions today.",
-      singleProject: "personal project",
-      multipleProjects: "personal projects",
-      technologies: "technologies used",
-      domains: "areas explored",
+      subtitle: "A student building his own products.",
+      description: [
+        "I'm ALAGBO Amour Prosper, also known as ELprospito. I'm a second-year Artificial Intelligence student at IPNET Institute of Technology, and I build digital products alongside my studies.",
+        "I like to start from an idea, think through its design, develop a solution and progressively turn it into a usable product.",
+        "The projects shown here start in March 2026 with Chronos, a coastline analysis application built on satellite imagery. They continue with web products: CVGen, RecoverFlow, a video automation tool, and LeadProof, currently in development.",
+        "Each project shows its real status: live, landing page, experimental or in development. My goal is to keep learning and to build my own products.",
+      ],
+      education: "Studies",
+      educationValue: "Bachelor's year 2 · Artificial Intelligence",
+      school: "School",
+      schoolValue: "IPNET Institute of Technology",
+      projectsLabel: "projects shown",
+      onlineLabel: "live",
       philosophy: "My philosophy",
       philosophyDesc:
-        "Learn, imagine, build and transform ideas into concrete solutions.",
-      description: [
-        "I'm ALAGBO Amour Prosper, a computer science student passionate about development and technological innovation.",
-        "I like to start from an idea, think about its design, develop a solution and progressively turn it into a usable product.",
-        "Through my personal projects, I explore web development, SaaS platforms, artificial intelligence and automation.",
-        "My goal is to keep learning, experimenting and building useful digital products.",
+        "Learn, imagine, build and turn ideas into concrete solutions.",
+      interestsLabel: "Interests",
+      interests: [
+        "Web development",
+        "SaaS platforms",
+        "Artificial intelligence",
+        "Automation",
+        "Geospatial analysis",
       ],
-      stats: {
-        label: "Indicators",
-      },
     },
     skills: {
       title: "Skills",
-      subtitle: "Tools, languages and domains I master",
-      categories: {
-        frontend: "Frontend Development",
-        backend: "Backend Development & API",
-        ai: "Artificial Intelligence",
-        saas: "SaaS & Digital Products",
-        automation: "Automation & Scripting",
-        devops: "Deployment & Infrastructure",
-      },
-      items: {
-        html: { name: "HTML5", desc: "Semantics, accessibility, SEO" },
-        css: { name: "CSS3 / Tailwind", desc: "Design systems, animations, responsive" },
-        js: { name: "JavaScript / TypeScript", desc: "ESNext, modern patterns, type-safety" },
-        react: { name: "React / Next.js", desc: "App Router, RSC, performance" },
-        python: { name: "Python", desc: "Automation, data, AI backends" },
-        php: { name: "PHP / Laravel", desc: "Robust APIs, modular architecture" },
-        node: { name: "Node.js", desc: "High-perf services, workers" },
-        ai: { name: "AI / LLMs", desc: "RAG, agents, fine-tuning, prompts" },
-        automation: { name: "Automation", desc: "Workflows, CI/CD, scripting" },
-        saas: { name: "SaaS Building", desc: "From idea to MRR: auth, billing, multi-tenant" },
-        deploy: { name: "Deployment", desc: "Vercel, Docker, K8s, serverless, edge" },
-      },
+      subtitle: "The technologies I use across my projects",
+      note: "Each technology is linked to the projects where I actually used it.",
     },
     projects: {
       title: "Projects",
-      subtitle: "Products designed, developed and deployed",
-      cta: "View Project",
-      demo: "View Demo",
-      description: "Detailed Description",
-      comingSoon: "Details coming soon",
+      subtitle: "Products designed, built and shipped",
+      cta: "View project",
+      demo: "View demo",
+      description: "Detailed description",
+      comingSoon: "More projects coming…",
       notFound: "Project not found",
-      featured: [
-        {
-          id: "cvgen",
-          name: "CVGen",
-          tagline: "AI-powered CV & cover letter generator optimized for ATS",
-          description:
-            "Full SaaS: AI-generated CVs/letters, ATS keyword optimization, professional templates, PDF export, auth, Stripe billing. Stack: Next.js, React, TypeScript, Prisma, PostgreSQL, OpenAI, Tailwind, Vercel.",
-          tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI", "Stripe", "Tailwind"],
-          link: "https://cv-generator-gray-nine.vercel.app/",
-        },
-        {
-          id: "leadproof",
-          name: "LeadProof",
-          tagline: "Platform for verifying prospect journeys on websites",
-          description:
-            "B2B tool that audits, tracks and certifies user journeys — leak detection, heatmaps, session replay, reliability scoring, automated reports. Stack: Next.js, React, TypeScript, WebSockets, Canvas/WebGL, PostgreSQL, Vercel.",
-          tech: ["Next.js", "TypeScript", "WebSockets", "Canvas", "PostgreSQL", "Vercel"],
-          link: "",
-        },
-        {
-          id: "cvgen-video",
-          name: "CVGen Video Tool",
-          tagline: "AI-powered tech news video creation pipeline",
-          description:
-            "Automated workflow: tech watch → AI summary → script → TTS voiceover → video editing → multi-platform publishing. Queue orchestration, diffusion models, video APIs. Stack: Python, FastAPI, FFmpeg, Whisper, ElevenLabs, Celery, Redis, Docker.",
-          tech: ["Python", "FastAPI", "FFmpeg", "Whisper", "ElevenLabs", "Celery", "Redis", "Docker"],
-          link: "",
-        },
-        {
-          id: "recoverflow",
-          name: "Recoverflow",
-          tagline: "Real project — additional info to be added.",
-          description:
-            "Searching available information in project files and resources to build the complete profile.",
-          tech: [],
-          link: "",
-        },
-        {
-          id: "chronos",
-          name: "Chronos",
-          tagline: "Real project — additional info to be added.",
-          description:
-            "Analyzing available information in project files and resources to build the complete profile.",
-          tech: [],
-          link: "",
-        },
-      ],
     },
     experience: {
       title: "Experience",
@@ -363,31 +284,43 @@ export const dictionary = {
           year: "2027 (planned)",
           title: "LeadProof — Product development",
           role: "SaaS project in development",
-          description: "Designing a platform to help businesses detect technical issues that prevent websites from reliably collecting commercial inquiries. Deployment planned for January 2027.",
+          description:
+            "Designing a platform that helps businesses detect the technical issues preventing their websites from reliably receiving commercial inquiries. Deployment planned for January 2027.",
+        },
+        {
+          year: "September 2026",
+          title: "CVGen Video Tool",
+          role: "Creator & Developer",
+          description:
+            "Personal command-line tool, run locally, that automates the creation of short tech news videos.",
         },
         {
           year: "July 2026",
           title: "CVGen — AI CV Generator",
           role: "Creator & Developer",
-          description: "Created and deployed an AI-assisted CV and cover letter generation platform, with a focus on ATS compatibility.",
+          description:
+            "Built and deployed an AI-assisted CV and cover letter generation platform, with a focus on ATS compatibility.",
         },
         {
           year: "April 2026",
           title: "RecoverFlow",
-          role: "Project Creator",
-          description: "Development of a project focused on failed payment recovery and automated follow-ups.",
+          role: "Project creator",
+          description:
+            "Development of a project focused on failed payment recovery and automated follow-ups.",
         },
         {
           year: "March 2026",
-          title: "Chronos — Coastal analysis",
+          title: "Chronos — Coastline analysis",
           role: "Creator & Developer",
-          description: "Developed a Python and Streamlit application using Sentinel-2 satellite imagery to analyze coastlines and produce geospatial visualizations.",
+          description:
+            "Developed a Python and Streamlit application using Sentinel-2 satellite imagery to analyze coastlines and produce geospatial visualizations.",
         },
         {
           year: "Ongoing",
-          title: "Second-year Bachelor's degree in Artificial Intelligence",
+          title: "Bachelor's degree, year 2, in Artificial Intelligence",
           role: "Student — IPNET Institute of Technology",
-          description: "Studies focused on artificial intelligence, programming and the design of technological solutions.",
+          description:
+            "Studies focused on artificial intelligence, programming and the design of technological solutions.",
         },
       ],
     },
@@ -397,18 +330,20 @@ export const dictionary = {
       experiments: [
         {
           id: "particles",
-          name: "Particle Field",
-          description: "Animated Canvas 2D particle field with glowing connections and cursor interaction.",
+          name: "Particle field",
+          description:
+            "Animated Canvas 2D particle field with glowing connections and cursor interaction.",
         },
         {
           id: "grid3d",
-          name: "Deformable 3D Grid",
+          name: "Deformable 3D grid",
           description: "Animated 3D geometric composition built with CSS and Framer Motion.",
         },
         {
           id: "ai-demo",
-          name: "Local AI Demo",
-          description: "Interactive demo with predefined answers about development and technology.",
+          name: "Local AI demo",
+          description:
+            "Interactive demo with predefined answers about development and technology.",
         },
       ],
       comingSoon: "More experiments coming…",
@@ -417,7 +352,7 @@ export const dictionary = {
       title: "Contact",
       subtitle: "Let's discuss your project",
       description:
-        "Have an idea, a project or an opportunity? I'm open to collaborations, freelance missions, partnerships or simple conversations.",
+        "Have an idea, a project or an opportunity? I'm open to collaborations, freelance missions, partnerships or simply a conversation.",
       form: {
         name: "Your name",
         email: "Your email",
@@ -426,7 +361,7 @@ export const dictionary = {
         send: "Send",
         sending: "Sending…",
         success: "Message sent! I'll get back to you shortly.",
-        error: "An error occurred. Please try again or email me directly.",
+        error: "Something went wrong. Please try again or email me directly.",
         validation: {
           nameRequired: "Name is required",
           emailRequired: "Email is required",
@@ -446,10 +381,13 @@ export const dictionary = {
       socials: "Find me also on:",
     },
     footer: {
+      tagline:
+        "Artificial intelligence student, developer and digital product builder.",
+      navigation: "Navigation",
       rights: "All rights reserved.",
       madeWith: "Built with",
       by: "by",
-      signature: "Built with curiosity, creativity & technology.",
+      signature: "Designed and built by ELprospito.",
     },
   },
 } as const;
@@ -457,7 +395,3 @@ export const dictionary = {
 export function getDictionary(locale: Locale) {
   return dictionary[locale];
 }
-
-
-
-

@@ -1,112 +1,158 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
-import { MagneticButton } from "@/components/common/MagneticButton";
-import { ScrollIndicator } from "@/components/common/ScrollIndicator";
-import { HeroOrb } from "@/components/three/HeroOrb";
-import { site } from "@/config/site";
+import { projects } from "@/data/projects";
+import { statusKeys } from "@/data/status";
+
+// Le noyau 3D n'est chargé que sur écran large et sans « réduire les animations »
+const HeroOrb = dynamic(
+  () => import("@/components/three/HeroOrb").then((m) => m.HeroOrb),
+  { ssr: false }
+);
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0 },
+};
 
 export function Hero() {
   const { dict } = useI18n();
-  const t = dict;
+  const t = dict.hero;
+  const [showOrb, setShowOrb] = useState(false);
+  const current = projects.find((p) => p.status === "En développement");
+  const words = t.headline.split(" ");
 
-  // Opacité selon le défilement (parallaxe subtile)
   const { scrollY } = useScroll();
-  const fadeOut = useTransform(scrollY, [0, 400], [1, 0]);
+  const orbY = useTransform(scrollY, [0, 700], [0, 90]);
+
+  useEffect(() => {
+    const mq = window.matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+    );
+    const update = () => setShowOrb(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
-    <section id="home" className="relative pt-32 md:pt-48 pb-24 md:pb-32 overflow-hidden">
-      {/* Zone centrale sombre derrière le contenu */}
-      <div className="absolute inset-0 -z-10 pointer-events-none center-dark" />
+    <section
+      id="home"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden pb-16 md:min-h-[calc(100svh-8rem)] md:pb-20"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-1/3 h-[420px] w-[420px] rounded-full bg-gold/[0.07] blur-[120px]"
+      />
 
-      {/* Orbe 3D + halos */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] md:w-[1000px] md:h-[1000px]">
-          <HeroOrb />
-        </div>
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-gold/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-1/5 right-1/5 w-[500px] h-[500px] bg-violet/10 blur-[140px] rounded-full" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 text-center">
-        {/* Badge de disponibilité */}
+      {showOrb && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-carbon/80 px-4 py-1.5 text-xs font-medium text-gold glass mb-8"
+          aria-hidden="true"
+          style={{ y: orbY }}
+          className="pointer-events-none absolute inset-0"
         >
-          <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-          {t.hero.availability}
+          <div className="absolute -right-24 top-1/2 h-[640px] w-[640px] -translate-y-1/2 lg:-right-10 lg:h-[780px] lg:w-[780px]">
+            <HeroOrb />
+          </div>
         </motion.div>
+      )}
 
-        {/* Nom + Signature */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 md:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mb-6"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+          className="max-w-3xl"
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-black tracking-tighter text-pearl leading-tight">
-            ALAGBO AMOUR PROSPER
-          </h1>
-          <span className="block mt-2 text-[12px] md:text-[14px] uppercase tracking-[0.3em] font-display font-semibold text-gold/90">
-            ELprospito · DEVELOPER · AI ENTHUSIAST
-          </span>
-        </motion.div>
-
-        {/* Titre principal */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-4 md:mt-6 text-4xl md:text-5xl font-display font-black tracking-tight leading-tight text-pearl mb-8"
-        >
-          {t.hero.headline}
-        </motion.h2>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-2 text-lg md:text-xl text-pearl/90 leading-relaxed max-w-2xl mx-auto mb-10 md:mb-12"
-        >
-          {t.hero.subhead}
-        </motion.p>
-
-        {/* Boutons CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <MagneticButton
-            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-            className="px-8 py-4 text-base font-semibold bg-gold text-void hover:bg-gold-soft shadow-[0_0_25px_rgba(214,179,106,0.4)] transition-all"
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="eyebrow flex items-center gap-3"
           >
-            <span className="flex items-center gap-2">
-              {t.hero.ctaProjects}
-              <ArrowRight size={20} strokeWidth={2} />
-            </span>
-          </MagneticButton>
-          {site.email ? (
+            <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
+            ALAGBO Amour Prosper · ELprospito
+          </motion.p>
+
+          <motion.h1
+            aria-label={t.headline}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+            className="mt-6 font-display text-[clamp(2.5rem,7vw,5.25rem)] font-semibold leading-[1.02] tracking-tight text-pearl"
+          >
+            {words.map((w, i) => (
+              <span
+                key={`${w}-${i}`}
+                aria-hidden="true"
+                className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom"
+              >
+                <motion.span
+                  variants={{ hidden: { y: "105%" }, show: { y: 0 } }}
+                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block"
+                >
+                  {w}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mt-6 text-xs uppercase tracking-[0.18em] text-gold/90"
+          >
+            {t.badge}
+          </motion.p>
+
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mt-4 max-w-xl text-base leading-relaxed text-mist md:text-lg"
+          >
+            {t.subhead}
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
             <a
-              href={`mailto:${site.email}`}
-              className="px-8 py-4 text-base font-semibold glass hover:bg-carbon/80 transition-all flex items-center gap-2"
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-void transition-colors hover:bg-gold-soft"
             >
-              <Mail size={20} strokeWidth={2} />
-              {t.hero.ctaContact}
+              {t.ctaProjects}
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
             </a>
-          ) : (
             <a
               href="#contact"
-              className="px-8 py-4 text-base font-semibold glass hover:bg-carbon/80 transition-all flex items-center gap-2"
+              className="inline-flex items-center py-3 text-sm font-medium text-pearl underline-offset-8 transition-colors hover:text-gold hover:underline"
             >
-              {t.hero.ctaContact}
+              {t.ctaContact}
             </a>
-          )}
-        </div>
+          </motion.div>
 
-        <ScrollIndicator />
+          {current && (
+            <motion.div
+              variants={fadeUp}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="mt-14 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.08] pt-6 text-sm"
+            >
+              <span className="eyebrow !text-dim">{t.currently}</span>
+              <span className="text-pearl">{current.name}</span>
+              <span className="text-dim" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-mist">{dict.status[statusKeys[current.status]]}</span>
+            </motion.div>
+          )}
+        </motion.div>
       </div>
     </section>
   );

@@ -2,37 +2,44 @@
 
 /* ------------------------------------------------------------------ */
 /*  ALAGBO Amour Prosper · Direction artistique                        */
-/*  Noir profond · anthracite · or champagne · violet électrique        */
+/*  Noir profond · or · blanc doux · gris acier                        */
 /* ------------------------------------------------------------------ */
 
 @theme {
   /* Surfaces */
-  --color-void: #08080b;
-  --color-carbon: #121218;
-  --color-charcoal: #1a1a23;
-  --color-smoke: #242430;
+  --color-void: #080808;
+  --color-carbon: #111111;
+  --color-charcoal: #181818;
+  --color-smoke: #222222;
   --color-line: rgba(255, 255, 255, 0.08);
 
   /* Texte */
-  --color-pearl: #f5f3f8;
-  --color-mist: #aaa8b3;
-  --color-dim: #8a8794;
+  --color-pearl: #f5f5f5;
+  --color-mist: #a1a1aa;
+  --color-dim: #84848e;
 
-  /* Accents */
-  --color-gold: #d6b36a;
-  --color-gold-soft: #e8d9b8;
-  --color-violet: #a78bfa;
-  --color-violet-soft: #c2b2f5;
+  /* Or */
+  --color-gold: #d4af37;
+  --color-gold-soft: #e7c65a;
 
-  /* Typographie (injectée par next/font) */
-  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
-  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* Anciens noms « violet » : conservés pendant la migration,
+     remappés en gris acier pour sortir du violet sans casser les composants. */
+  --color-violet: #a1a1aa;
+  --color-violet-soft: #d4d4d8;
+}
+
+/* Les polices sont injectées par next/font sur <html> (voir layout.tsx) */
+@theme inline {
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 /* ----------------------------- Base ------------------------------ */
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,12 +56,18 @@ body {
   overflow-x: hidden;
 }
 
-::selection {
-  background: rgba(214, 179, 106, 0.25);
-  color: var(--color-gold-soft);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-/* Scrollbar élégante */
+::selection {
+  background: rgba(212, 175, 55, 0.25);
+  color: var(--color-pearl);
+}
+
+/* Scrollbar discrète */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -62,17 +75,17 @@ body {
   background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(214, 179, 106, 0.4), rgba(167, 139, 250, 0.4));
+  background: rgba(212, 175, 55, 0.35);
   border-radius: 8px;
   border: 2px solid var(--color-void);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(214, 179, 106, 0.7), rgba(167, 139, 250, 0.7));
+  background: rgba(212, 175, 55, 0.6);
 }
 
 /* Focus visible — accessibilité */
 :focus-visible {
-  outline: 2px solid var(--color-violet-soft);
+  outline: 2px solid var(--color-gold);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -80,37 +93,46 @@ body {
 /* --------------------------- Utilitaires -------------------------- */
 
 @layer utilities {
+  /* Petit libellé éditorial (index, étiquettes, statuts) */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
   /* Effet de verre */
   .glass {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .glass-strong {
-    background: rgba(18, 18, 24, 0.72);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: rgba(17, 17, 17, 0.78);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  /* Gradients de texte */
+  /* Texte or : dégradé très léger, jamais de contraste violent */
   .text-gradient-gold {
-    background: linear-gradient(115deg, #e8d9b8 0%, #d6b36a 45%, #8a6d35 100%);
+    background: linear-gradient(120deg, #e7c65a 0%, #d4af37 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .text-gradient-aurora {
-    background: linear-gradient(115deg, #e8d9b8 0%, #f5f3f8 40%, #c2b2f5 100%);
+    background: linear-gradient(120deg, #f5f5f5 0%, #e7c65a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Bordure dégradée subtile */
+  /* Filet doré fin */
   .border-glow {
     position: relative;
   }
@@ -120,18 +142,18 @@ body {
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(214, 179, 106, 0.5), rgba(167, 139, 250, 0.35), transparent 60%);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(255, 255, 255, 0.06) 50%, transparent 85%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
   }
 
-  /* Grille futuriste */
+  /* Grille */
   .bg-grid {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 72px 72px, 72px 72px;
   }
 
@@ -145,22 +167,21 @@ body {
     mask-image: linear-gradient(#000 55%, transparent 100%);
   }
 
-  /* Zone centrale assombrie et épurée derrière le contenu */
+  /* Zone centrale assombrie derrière le contenu */
   .center-dark {
-    background: linear-gradient(180deg, rgba(8, 8, 11, 0.85) 0%, rgba(8, 8, 11, 0.7) 40%, rgba(8, 8, 11, 0.5) 100%);
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.7) 40%, rgba(8, 8, 8, 0.5) 100%);
     position: relative;
   }
-
   .center-dark::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(214, 179, 106, 0.08) 0%, transparent 50%);
+    background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
   }
 }
 
-/* Animation de flottement (orbes lumineux d'arrière-plan) */
+/* Flottement (orbes d'arrière-plan) */
 @keyframes drift {
   0%,
   100% {
@@ -182,20 +203,24 @@ body {
 }
 
 /* =========================================
-   PROSPER AI — BLACK & GOLD THEME
+   PROSPER AI — thème noir & or (Botpress)
 ========================================= */
 
+.bpWebchat {
+  font-family: var(--font-body) !important;
+}
+
 .bpFabContainer {
-  background: #D4AF37 !important;
-  border: 2px solid #F0D77A !important;
+  background: #d4af37 !important;
+  border: 1px solid #e7c65a !important;
   border-radius: 50% !important;
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45) !important;
-  transition: transform .25s ease, box-shadow .25s ease !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
 }
 
 .bpFabContainer:hover {
-  transform: scale(1.07) !important;
-  box-shadow: 0 0 35px rgba(212, 175, 55, 0.65) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25) !important;
 }
 
 .bpFabIcon {
@@ -204,49 +229,70 @@ body {
 
 .bpHeaderContainer {
   background: #111111 !important;
-  border-bottom: 1px solid rgba(212, 175, 55, .35) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3) !important;
 }
 
 .bpHeaderContentTitle {
-  color: #D4AF37 !important;
+  color: #d4af37 !important;
 }
 
 .bpComposerContainer {
   background: #111111 !important;
-  border-top: 1px solid rgba(212, 175, 55, .25) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .bpComposerInput {
-  color: #FFFFFF !important;
-  background: #1B1B1B !important;
+  color: #f5f5f5 !important;
+  background: #181818 !important;
 }
 
 .bpComposerSendButton,
 .bpMessageBlocksButton {
-  background: #D4AF37 !important;
+  background: #d4af37 !important;
   color: #080808 !important;
-  border: 1px solid #D4AF37 !important;
-  font-weight: 700 !important;
+  border: 1px solid #d4af37 !important;
+  font-weight: 600 !important;
 }
 
 .bpComposerSendButton:hover,
 .bpMessageBlocksButton:hover {
-  background: #E7C65A !important;
+  background: #e7c65a !important;
 }
 
 .bpMessageBlocksBubble {
   border-radius: 14px !important;
 }
 
-/* Responsive : téléphone et tablette */
+/* Téléphone et tablette */
 @media (max-width: 768px) {
   .bpWebchat {
     max-width: calc(100vw - 20px) !important;
     max-height: calc(100dvh - 20px) !important;
   }
-
   .bpFabContainer {
-    box-shadow: 0 0 18px rgba(212, 175, 55, .45) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5) !important;
   }
 }
 
+/* Bandeau defilant des technologies */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Halo autour du bouton Prosper AI */
+@keyframes halo {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.halo {
+  animation: halo 2.8s ease-out infinite;
+}

@@ -1,0 +1,3775 @@
+== ARBORESCENCE ==
+.env.example
+.env.local
+.gitignore
+next-env.d.ts
+next.config.ts
+package-lock.json
+package.json
+postcss.config.mjs
+tsconfig.json
+tsconfig.tsbuildinfo
+src\app\globals.css
+src\app\layout.tsx
+src\app\page.tsx
+src\app\robots.ts
+src\app\sitemap.ts
+src\app\api\contact\route.ts
+src\app\projets\[slug]\page.tsx
+src\components\common\CustomCursor.tsx
+src\components\common\MagneticButton.tsx
+src\components\common\ScrollIndicator.tsx
+src\components\common\SectionHeader.tsx
+src\components\layout\Footer.tsx
+src\components\layout\Navbar.tsx
+src\components\layout\ProsperAI.tsx
+src\components\sections\About.tsx
+src\components\sections\About.tsx.backup-20261218-032005
+src\components\sections\Contact.tsx
+src\components\sections\Experience.tsx
+src\components\sections\Hero.tsx
+src\components\sections\Hero.tsx.backup-20261218-032910
+src\components\sections\Intro.tsx
+src\components\sections\Lab.tsx
+src\components\sections\Lab.tsx.backup-lab-20261218-033744
+src\components\sections\Lab.tsx.backup-particles-20261218-034412
+src\components\sections\Projects.tsx
+src\components\sections\Projects.tsx.backup-20261218-032056
+src\components\sections\Projects.tsx.backup-20261218-032245
+src\components\sections\Skills.tsx
+src\components\three\AuroraOrbs.tsx
+src\components\three\GridBackground.tsx
+src\components\three\HeroOrb.tsx
+src\components\three\ParticlesBackground.tsx
+src\config\site.ts
+src\data\profile.ts
+src\data\projects.ts
+src\data\projects.ts.backup-date-20261218-033744
+src\i18n\I18nContext.tsx
+src\i18n\index.ts
+src\i18n\index.ts.backup-20261218-031727
+src\i18n\index.ts.backup-20261218-032910
+src\i18n\index.ts.backup-about-20261218-034328
+src\i18n\index.ts.backup-hero-fr-20261218-033351
+src\i18n\index.ts.backup-lab-text-20261218-034412
+
+===== next-env.d.ts =====
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+/// <reference path="./.next/types/routes.d.ts" />
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+
+
+===== next.config.ts =====
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  eslint: { ignoreDuringBuilds: true },
+  // Le site est un portfolio statique ; on garde les images distantes désactivées
+  // tant qu'aucun domaine externe n'est configuré.
+};
+
+export default nextConfig;
+
+
+===== package.json =====
+{
+  "name": "portfolio-amour-prosper",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.460.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^6.48.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.170.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
+
+
+===== postcss.config.mjs =====
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+
+
+===== tsconfig.json =====
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+
+
+===== src\app\globals.css =====
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  ALAGBO Amour Prosper · Direction artistique                        */
+/*  Noir profond · anthracite · or champagne · violet électrique        */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Surfaces */
+  --color-void: #08080b;
+  --color-carbon: #121218;
+  --color-charcoal: #1a1a23;
+  --color-smoke: #242430;
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  /* Texte */
+  --color-pearl: #f5f3f8;
+  --color-mist: #aaa8b3;
+  --color-dim: #8a8794;
+
+  /* Accents */
+  --color-gold: #d6b36a;
+  --color-gold-soft: #e8d9b8;
+  --color-violet: #a78bfa;
+  --color-violet-soft: #c2b2f5;
+
+  /* Typographie (injectée par next/font) */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+/* ----------------------------- Base ------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-pearl);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(214, 179, 106, 0.25);
+  color: var(--color-gold-soft);
+}
+
+/* Scrollbar élégante */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(214, 179, 106, 0.4), rgba(167, 139, 250, 0.4));
+  border-radius: 8px;
+  border: 2px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(214, 179, 106, 0.7), rgba(167, 139, 250, 0.7));
+}
+
+/* Focus visible — accessibilité */
+:focus-visible {
+  outline: 2px solid var(--color-violet-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --------------------------- Utilitaires -------------------------- */
+
+@layer utilities {
+  /* Effet de verre */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(18, 18, 24, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradients de texte */
+  .text-gradient-gold {
+    background: linear-gradient(115deg, #e8d9b8 0%, #d6b36a 45%, #8a6d35 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(115deg, #e8d9b8 0%, #f5f3f8 40%, #c2b2f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Bordure dégradée subtile */
+  .border-glow {
+    position: relative;
+  }
+  .border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(214, 179, 106, 0.5), rgba(167, 139, 250, 0.35), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Grille futuriste */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px, 72px 72px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 75%);
+  }
+
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+    mask-image: linear-gradient(#000 55%, transparent 100%);
+  }
+
+  /* Zone centrale assombrie et épurée derrière le contenu */
+  .center-dark {
+    background: linear-gradient(180deg, rgba(8, 8, 11, 0.85) 0%, rgba(8, 8, 11, 0.7) 40%, rgba(8, 8, 11, 0.5) 100%);
+    position: relative;
+  }
+
+  .center-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(214, 179, 106, 0.08) 0%, transparent 50%);
+  }
+}
+
+/* Animation de flottement (orbes lumineux d'arrière-plan) */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   PROSPER AI — BLACK & GOLD THEME
+========================================= */
+
+.bpFabContainer {
+  background: #D4AF37 !important;
+  border: 2px solid #F0D77A !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45) !important;
+  transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+.bpFabContainer:hover {
+  transform: scale(1.07) !important;
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.65) !important;
+}
+
+.bpFabIcon {
+  color: #080808 !important;
+}
+
+.bpHeaderContainer {
+  background: #111111 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, .35) !important;
+}
+
+.bpHeaderContentTitle {
+  color: #D4AF37 !important;
+}
+
+.bpComposerContainer {
+  background: #111111 !important;
+  border-top: 1px solid rgba(212, 175, 55, .25) !important;
+}
+
+.bpComposerInput {
+  color: #FFFFFF !important;
+  background: #1B1B1B !important;
+}
+
+.bpComposerSendButton,
+.bpMessageBlocksButton {
+  background: #D4AF37 !important;
+  color: #080808 !important;
+  border: 1px solid #D4AF37 !important;
+  font-weight: 700 !important;
+}
+
+.bpComposerSendButton:hover,
+.bpMessageBlocksButton:hover {
+  background: #E7C65A !important;
+}
+
+.bpMessageBlocksBubble {
+  border-radius: 14px !important;
+}
+
+/* Responsive : téléphone et tablette */
+@media (max-width: 768px) {
+  .bpWebchat {
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+  }
+
+  .bpFabContainer {
+    box-shadow: 0 0 18px rgba(212, 175, 55, .45) !important;
+  }
+}
+
+
+
+===== src\app\layout.tsx =====
+import "./globals.css";
+import { I18nProvider } from "@/i18n/I18nContext";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { ProsperAI } from "@/components/layout/ProsperAI";
+
+export const metadata = {
+  title: "ALAGBO Amour Prosper — Développeur & Créateur de produits numériques",
+  description:
+    "Découvrez les projets, réalisations et expérimentations d'ALAGBO Amour Prosper, développeur et créateur de solutions numériques.",
+  openGraph: {
+    title: "ALAGBO Amour Prosper — Développeur & Créateur de produits numériques",
+    description:
+      "Découvrez les projets, réalisations et expérimentations d'ALAGBO Amour Prosper, développeur et créateur de solutions numériques.",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <link rel="icon" href="/favicon.ico" />
+      </head>
+      <body className="bg-void text-pearl font-body antialiased overflow-x-hidden">
+        <I18nProvider>
+          <Navbar />
+          <main className="relative pt-20 md:pt-32">{children}</main>
+          <Footer />
+          <ProsperAI />
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}
+
+
+
+===== src\app\page.tsx =====
+"use client";
+
+import { useState, useEffect } from "react";
+import { useI18n } from "@/i18n/I18nContext";
+import { Intro } from "@/components/sections/Intro";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Skills } from "@/components/sections/Skills";
+import { Projects } from "@/components/sections/Projects";
+import { Experience } from "@/components/sections/Experience";
+import { Lab } from "@/components/sections/Lab";
+import { Contact } from "@/components/sections/Contact";
+import { CustomCursor } from "@/components/common/CustomCursor";
+import { ParticlesBackground } from "@/components/three/ParticlesBackground";
+import { GridBackground } from "@/components/three/GridBackground";
+import { AuroraOrbs } from "@/components/three/AuroraOrbs";
+import { site } from "@/config/site";
+
+export default function Home() {
+  const { dict } = useI18n();
+  const [showIntro, setShowIntro] = useState(true);
+  const [introDone, setIntroDone] = useState(false);
+
+  // Affiche l'intro une seule fois par session
+  useEffect(() => {
+    const hasSeen = sessionStorage.getItem("intro-seen");
+    if (hasSeen) {
+      setShowIntro(false);
+      setIntroDone(true);
+    }
+  }, []);
+
+  const handleIntroFinish = () => {
+    sessionStorage.setItem("intro-seen", "true");
+    setShowIntro(false);
+    setIntroDone(true);
+  };
+
+  return (
+    <>
+      {/* Arrière-plan vivant (global) */}
+      <ParticlesBackground />
+      <GridBackground />
+      <AuroraOrbs />
+
+      {/* Curseur personnalisé */}
+      <CustomCursor />
+
+      {/* Écran d'introduction */}
+      {showIntro && (
+        <Intro
+          t={dict}
+          onFinish={handleIntroFinish}
+        />
+      )}
+
+      {/* Contenu principal */}
+      <div className="relative z-10" style={{ opacity: introDone ? 1 : 0 }}>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Lab />
+        <Contact />
+      </div>
+    </>
+  );
+}
+
+
+===== src\app\robots.ts =====
+import { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: process.env.NEXT_PUBLIC_SITE_URL
+      ? `${process.env.NEXT_PUBLIC_SITE_URL}/sitemap.xml`
+      : "/sitemap.xml",
+  };
+}
+
+
+===== src\app\sitemap.ts =====
+import { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alagbo-amour-prosper.vercel.app";
+
+  return [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/#about`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/#skills`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/#projects`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/#experience`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/#lab`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/#contact`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+}
+
+
+===== src\app\api\contact\route.ts =====
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  try {
+    const { name, email, subject, message } = await request.json();
+
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof subject !== "string" ||
+      typeof message !== "string" ||
+      !name.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !subject.trim() ||
+      message.trim().length < 20
+    ) {
+      return NextResponse.json({ error: "Informations invalides." }, { status: 400 });
+    }
+
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json({ error: "Service e-mail non configuré." }, { status: 500 });
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      from: "Portfolio <onboarding@resend.dev>",
+      to: ["alagboprosper11@gmail.com"],
+      replyTo: email.trim(),
+      subject: `[Portfolio] ${subject.trim().slice(0, 150)}`,
+      text: `Nom : ${name.trim()}\nE-mail : ${email.trim()}\n\nMessage :\n${message.trim()}`,
+    });
+
+    if (error) {
+      console.error("Resend error:", error);
+      return NextResponse.json({ error: "Impossible d'envoyer le message." }, { status: 502 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Contact API error:", error);
+    return NextResponse.json({ error: "Erreur lors de l'envoi." }, { status: 500 });
+  }
+}
+
+
+===== src\app\projets\[slug]\page.tsx =====
+/**
+ * Page dynamique de détail de projet.
+ * Charge le projet via le slug depuis src/data/projects.ts
+ */
+
+"use client";
+
+import { useParams } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useI18n } from "@/i18n/I18nContext";
+import { getProjectBySlug } from "@/data/projects";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { MagneticButton } from "@/components/common/MagneticButton";
+
+interface ProjectPageProps {
+  t: ReturnType<typeof useI18n>["dict"];
+}
+
+export default function ProjetDetailPage() {
+  const { slug } = useParams();
+  const { dict } = useI18n();
+  const [project, setProject] = useState<{
+    id: string;
+    name: string;
+    description: string;
+    longDescription: string;
+    technologies: string[];
+    demoUrl?: string;
+    githubUrl?: string;
+    year: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (slug) {
+      const p = getProjectBySlug(slug as string);
+      if (p) {
+        setProject({
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          longDescription: p.longDescription,
+          technologies: p.technologies,
+          demoUrl: p.demoUrl,
+          githubUrl: p.githubUrl,
+          year: p.year,
+        });
+      }
+    }
+  }, [slug]);
+
+  if (!project) {
+    return (
+      <section
+        className="relative flex items-center justify-center min-h-screen pt-32 text-center text-pearl"
+      >
+        <h1 className="text-5xl font-display font-black">
+          {dict.projects.notFound || "Projet non trouvé"}
+        </h1>
+      </section>
+    );
+  }
+
+  const t = dict;
+  const isExternal = project.demoUrl
+    ? project.demoUrl.startsWith("http")
+    : false;
+
+  return (
+    <section
+      className="relative pb-24 lg:pb-32 scroll-mt-24 bg-void overflow-hidden"
+    >
+      <SectionHeader id="projects" index="03" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid-cols-1 lg:grid-cols-2 gap-16 items-start md:pt-20">
+          {/* Infos du projet */}
+          <div>
+            <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight text-pearl mb-4">
+              {project.name}
+            </h1>
+            <p className="text-dim text-sm mb-8 line-clamp-4">
+              {project.description}
+            </p>
+
+            {/* Technologies */}
+            <div className="mb-8 flex flex-wrap gap-2">
+              {project.technologies.map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-carbon/60 text-pearl"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* Lien de démo */}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-4 text-base font-medium bg-gold text-void hover:bg-gold-soft shadow-[0_0_25px_rgba(214,179,106,0.4)] transition-all"
+              >
+                {t.projects.demo}
+              </a>
+            )}
+
+            {/* GitHub */}
+            {project.githubUrl && (
+              <div className="mt-4">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-violet-soft hover:text-pearl transition-colors"
+                >
+                  Voir le code source sur GitHub
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Description longue */}
+          <div className="pt-8 border-l border-white/10 pl-8">
+            <h2 className="text-2xl font-display font-bold text-violet-soft mb-6">
+              {t.projects.description}
+            </h2>
+            <p className="text-dim leading-relaxed">
+              {project.longDescription}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+===== src\components\common\CustomCursor.tsx =====
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+
+/**
+ * Curseur personnalisé (desktop uniquement) : point doré + halo violet,
+ * s'agrandit sur les éléments interactifs.
+ */
+export function CustomCursor() {
+  const [enabled, setEnabled] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 250, damping: 28, mass: 0.6 });
+  const ringY = useSpring(y, { stiffness: 250, damping: 28, mass: 0.6 });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    // Desktop uniquement (pointeur fin) + pas de périphérique tactile
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    setEnabled(true);
+
+    const onMove = (e: MouseEvent) => {
+      x.set(e.clientX);
+      y.set(e.clientY);
+      setVisible(true);
+    };
+    const onOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      setHovering(!!target?.closest("a, button, input, textarea, [role='button']"));
+    };
+    const onLeave = () => setVisible(false);
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
+
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+    };
+  }, [x, y]);
+
+  if (!enabled) return null;
+
+  return (
+    <>
+      {/* Point central */}
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 z-[9998] pointer-events-none w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(201,165,95,0.8)]"
+        style={{ x, y, translateX: "-50%", translateY: "-50%" }}
+        animate={{ opacity: visible ? 1 : 0 }}
+      />
+      {/* Halo magnétique */}
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 z-[9997] pointer-events-none rounded-full border border-violet-soft/60 bg-violet/5 backdrop-blur-[1px]"
+        style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
+        animate={{
+          width: hovering ? 44 : 28,
+          height: hovering ? 44 : 28,
+          opacity: visible ? 1 : 0,
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      />
+    </>
+  );
+}
+
+
+===== src\components\common\MagneticButton.tsx =====
+"use client";
+
+import * as React from "react";
+import { motion, useMotionValue, useSpring, type HTMLMotionProps } from "framer-motion";
+
+interface MagneticButtonProps extends Omit<HTMLMotionProps<"button">, "ref"> {
+  children: React.ReactNode;
+  strength?: number;
+}
+
+/**
+ * Bouton à effet magnétique : attiré subtilement par le curseur (desktop).
+ */
+export function MagneticButton({
+  children,
+  className,
+  strength = 0.4,
+  ...props
+}: MagneticButtonProps) {
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const xSpring = useSpring(x, { stiffness: 180, damping: 22, mass: 0.3 });
+  const ySpring = useSpring(y, { stiffness: 180, damping: 22, mass: 0.3 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!ref.current) return;
+    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    x.set((event.clientX - (left + width / 2)) * strength);
+    y.set((event.clientY - (top + height / 2)) * strength);
+  };
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.button
+      ref={ref}
+      className={[
+        "inline-flex items-center justify-center gap-2 rounded-xl border border-white/10",
+        "bg-carbon/60 backdrop-blur-sm px-6 py-3 text-sm font-medium text-pearl",
+        "transition-colors hover:bg-carbon/80 hover:border-violet-soft/50",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-soft select-none",
+        className ?? "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      style={{ x: xSpring, y: ySpring }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={reset}
+      {...props}
+    >
+      {children}
+    </motion.button>
+  );
+}
+
+
+===== src\components\common\ScrollIndicator.tsx =====
+"use client";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+
+/**
+ * Indicateur de défilement animé (bas du Hero).
+ */
+export function ScrollIndicator() {
+  const { dict } = useI18n();
+
+  return (
+    <div className="flex flex-col items-center gap-3 mt-16 pointer-events-none" aria-hidden="true">
+      <span className="text-[10px] uppercase tracking-[0.3em] text-dim">
+        {dict.hero.scrollHint}
+      </span>
+      <div className="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-1.5">
+        <motion.span
+          className="w-1 h-2 rounded-full bg-gold shadow-[0_0_8px_rgba(201,165,95,0.9)]"
+          animate={{ y: [0, 14, 0], opacity: [1, 0.2, 1] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+        />
+      </div>
+    </div>
+  );
+}
+
+
+===== src\components\common\SectionHeader.tsx =====
+"use client";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+
+interface SectionHeaderProps {
+  id: "about" | "skills" | "projects" | "experience" | "lab" | "contact";
+  index: string;
+}
+
+/**
+ * En-tête de section éditorial : index (01), grande barre, titre, sous-titre.
+ */
+export function SectionHeader({ id, index }: SectionHeaderProps) {
+  const { dict } = useI18n();
+  const titles: Record<string, { title: string; subtitle: string }> = {
+    about: { title: dict.about.title, subtitle: dict.about.subtitle },
+    skills: { title: dict.skills.title, subtitle: dict.skills.subtitle },
+    projects: { title: dict.projects.title, subtitle: dict.projects.subtitle },
+    experience: { title: dict.experience.title, subtitle: dict.experience.subtitle },
+    lab: { title: dict.lab.title, subtitle: dict.lab.subtitle },
+    contact: { title: dict.contact.title, subtitle: dict.contact.subtitle },
+  };
+  const entry = titles[id];
+
+  return (
+    <div className="mb-16 scroll-mt-28">
+      <div className="mb-5 flex items-center gap-4">
+        <span
+          className="text-3xl font-display font-black text-violet-soft/70 tracking-tight"
+          aria-hidden="true"
+        >
+          {index}
+        </span>
+        <div className="h-px flex-1 bg-gradient-to-r from-white/15 via-white/5 to-transparent" />
+      </div>
+      <motion.h2
+        id={`${id}-heading`}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        className="text-4xl md:text-5xl font-display font-bold tracking-tight text-pearl"
+      >
+        {entry.title}
+      </motion.h2>
+      {entry.subtitle && (
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-4 text-lg text-mist max-w-2xl leading-relaxed"
+        >
+          {entry.subtitle}
+        </motion.p>
+      )}
+    </div>
+  );
+}
+
+
+===== src\components\layout\Footer.tsx =====
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Github, Linkedin, X, Mail, ArrowUp } from "lucide-react";
+import { useI18n } from "@/i18n/I18nContext";
+import { profile } from "@/data/profile";
+import { socials } from "@/data/profile";
+
+export function Footer() {
+  const { dict } = useI18n();
+  const year = new Date().getFullYear();
+
+  const socialIcons: Record<string, React.ElementType> = {
+    github: Github,
+    linkedin: Linkedin,
+    x: X,
+  };
+
+  const configuredSocials = socials.filter((s) => s.href.length > 0);
+
+  return (
+    <footer className="border-t border-white/5 bg-carbon/80 backdrop-blur-sm relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-violet/5 blur-[120px] rounded-full -z-10" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-12">
+          {/* Logo */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[9px] font-black text-void tracking-tighter">
+                AP
+              </div>
+              <span className="text-xl font-display font-bold tracking-tight text-pearl">
+                {profile.name}
+              </span>
+            </div>
+            <p className="mt-4 text-sm text-dim leading-relaxed max-w-xs">
+              {dict.about.subtitle || "Construire aujourd'hui les solutions de demain."}
+            </p>
+            {/* WhatsApp dans le footer */}
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-gold/50 bg-gold/10 text-gold px-4 py-2 text-sm font-medium hover:bg-gold/20 transition-all"
+            >
+              <MessageSquare size={16} strokeWidth={2} />
+              WhatsApp
+            </a>
+          </div>
+
+          {/* Navigation rapide */}
+          <div className="lg:col-span-2 col-span-2 grid grid-cols-2 gap-6">
+            <div>
+              <h4 className="text-xs font-display font-semibold uppercase tracking-wider text-dim mb-6">
+                Navigation
+              </h4>
+              <ul className="space-y-3">
+                {(["home", "about", "skills", "projects", "experience", "lab", "contact"] as const).map(
+                  (id) => (
+                    <li key={id}>
+                      <Link
+                        href={`#${id}`}
+                        className="text-sm text-mist hover:text-pearl transition-colors"
+                      >
+                        {dict.nav[id]}
+                      </Link>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-xs font-display font-semibold uppercase tracking-wider text-dim mb-6">
+                Services
+              </h4>
+              <ul className="space-y-3">
+                <li>
+                  <a href="#contact" className="text-sm text-mist hover:text-pearl transition-colors">
+                    {dict.skills.categories.frontend}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="text-sm text-mist hover:text-pearl transition-colors">
+                    {dict.skills.categories.backend}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="text-sm text-mist hover:text-pearl transition-colors">
+                    {dict.skills.categories.saas}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-1">
+            <h4 className="text-xs font-display font-semibold uppercase tracking-wider text-dim mb-6">
+              Contact
+            </h4>
+            <ul className="space-y-4">
+              <li className="flex items-center gap-3">
+                <Mail size={16} strokeWidth={1.5} className="text-violet-soft" />
+                <a href="mailto:alagboprosper11@gmail.com" className="text-sm text-mist hover:text-pearl transition-colors break-words">
+                  alagboprosper11@gmail.com
+                </a>
+              </li>
+            </ul>
+            <div className="mt-6 flex gap-3">
+              {socials.map((s) => {
+                const Icon = socialIcons[s.id];
+                if (!Icon || !s.href) return null;
+                return (
+                  <a
+                    key={s.id}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-lg border border-white/10 bg-carbon/80 flex items-center justify-center text-mist hover:text-violet-soft hover:border-violet-soft/60 transition-all glass"
+                    aria-label={s.label}
+                  >
+                    <Icon size={18} strokeWidth={1.6} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-dim">
+            © {year} {dict.footer.rights}
+          </p>
+          <p className="text-xs text-dim flex items-center gap-1">
+            {dict.footer.signature || "Built with curiosity, creativity & technology."}
+          </p>
+          <a
+            href="#home"
+            className="w-8 h-8 rounded-lg border border-white/10 bg-carbon/80 flex items-center justify-center text-mist hover:text-violet-soft hover:border-violet-soft/60 transition-all glass"
+            aria-label="Retour en haut"
+          >
+            <ArrowUp size={16} strokeWidth={1.6} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// Import MessageSquare for the footer
+import { MessageSquare } from "lucide-react";
+
+
+===== src\components\layout\Navbar.tsx =====
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Globe, MessageSquare } from "lucide-react";
+import { useI18n } from "@/i18n/I18nContext";
+import { profile } from "@/data/profile";
+
+type NavKey = keyof ReturnType<typeof useI18n>["dict"]["nav"];
+
+interface NavItem {
+  id: "home" | "about" | "skills" | "projects" | "experience" | "lab" | "contact";
+  key: NavKey;
+}
+
+const navLinks: NavItem[] = [
+  { id: "home", key: "home" },
+  { id: "about", key: "about" },
+  { id: "skills", key: "skills" },
+  { id: "projects", key: "projects" },
+  { id: "experience", key: "experience" },
+  { id: "lab", key: "lab" },
+  { id: "contact", key: "contact" },
+];
+
+export function Navbar() {
+  const { locale, setLocale, dict } = useI18n();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = React.useState(false);
+
+  const isActive = (id: NavItem["id"]) =>
+    id === "home"
+      ? pathname === "/" || pathname === ""
+      : pathname === `#${id}`;
+
+  const switchLocale = (l: "fr" | "en") => {
+    setOpen(false);
+    setLocale(l);
+    router.push(`/`);
+  };
+
+  const t = (key: NavKey) => dict.nav[key] ?? key;
+
+  return (
+    <>
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-void/70 backdrop-blur-md"
+        aria-label="Navigation principale"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+          <Link
+            href="/"
+            className="flex items-center gap-2 group"
+            aria-label="Accueil — Amour Prosper"
+          >
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-violet flex items-center justify-center shadow-[0_0_15px_rgba(214,179,106,0.4)] group-hover:shadow-[0_0_25px_rgba(214,179,106,0.55)] transition-shadow duration-300">
+              <span className="text-[10px] font-display font-black text-void tracking-tighter">AP</span>
+            </div>
+            <span className="hidden md:block text-xl font-display font-bold tracking-tight text-pearl group-hover:text-gold transition-colors">
+              {profile.name}
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.id}
+                href={`#${link.id}`}
+                className={[
+                  "text-sm font-medium transition-colors",
+                  isActive(link.id) ? "text-gold" : "text-mist hover:text-pearl",
+                ].join(" ")}
+                onClick={() => setOpen(false)}
+              >
+                {t(link.key)}
+              </Link>
+            ))}
+
+            {/* Bouton WhatsApp au lieu du numéro en clair */}
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/50 bg-gold/10 text-gold text-sm font-medium hover:bg-gold/20 transition-all"
+              aria-label="Discuter sur WhatsApp"
+            >
+              <MessageSquare size={16} strokeWidth={2} />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+
+            <button
+              onClick={() => switchLocale(locale === "fr" ? "en" : "fr")}
+              className="flex items-center gap-2 text-mist hover:text-pearl transition-colors"
+              aria-label={`Changer de langue (${locale === "fr" ? "Anglais" : "Français"})`}
+            >
+              <Globe size={16} strokeWidth={1.5} />
+              <span className="text-[10px] uppercase tracking-wider font-semibold">
+                {locale === "fr" ? "EN" : "FR"}
+              </span>
+            </button>
+
+            <a
+              href="#contact"
+              className="ml-4 rounded-lg border border-white/10 px-4 py-2 text-sm font-medium text-mist hover:border-violet-soft hover:text-violet-soft transition-all glass"
+            >
+              {t("contact")}
+            </a>
+          </div>
+
+          <button
+            className="md:hidden p-2 text-mist hover:text-pearl transition-colors"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Ouvrir le menu"
+            aria-expanded={open}
+          >
+            {open ? <X size={22} strokeWidth={2} /> : <Menu size={22} strokeWidth={2} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Menu mobile */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="fixed inset-0 z-40 bg-carbon/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-center md:hidden"
+            onClick={() => setOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-5xl font-display font-bold text-pearl tracking-tighter md:hidden"
+            >
+              {profile.name}
+            </motion.div>
+            {navLinks.map((link) => (
+              <Link
+                key={link.id}
+                href={`#${link.id}`}
+                className="block py-4 text-xl font-medium text-mist hover:text-pearl transition-colors"
+                onClick={() => setOpen(false)}
+              >
+                {t(link.key)}
+              </Link>
+            ))}
+            <div className="flex items-center gap-3 mt-6 flex-wrap justify-center">
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/50 bg-gold/10 text-gold text-sm font-medium hover:bg-gold/20 transition-all"
+              >
+                <MessageSquare size={16} strokeWidth={2} />
+                WhatsApp
+              </a>
+              <button
+                onClick={() => switchLocale(locale === "fr" ? "en" : "fr")}
+                className="text-mist hover:text-pearl"
+              >
+                {locale === "fr" ? "English" : "Français"}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+
+===== src\components\layout\ProsperAI.tsx =====
+"use client";
+
+import { useEffect } from "react";
+import { Bot, Sparkles } from "lucide-react";
+
+declare global {
+  interface Window {
+    VdkEdgeWebchat?: {
+      mount: (config: Record<string, unknown>) => void;
+    };
+    __prosperAiLoading?: boolean;
+  }
+}
+
+export function ProsperAI() {
+  useEffect(() => {
+    if (window.__prosperAiLoading) return;
+    window.__prosperAiLoading = true;
+
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css";
+    document.head.appendChild(css);
+
+    const script = document.createElement("script");
+    script.src = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js";
+    script.async = true;
+
+    script.onload = async () => {
+      try {
+        const response = await fetch(
+          "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/790c532a-e0df-4d3d-8716-4941886ce3c8/config"
+        );
+
+        if (!response.ok) throw new Error("Configuration Webchat indisponible");
+
+        const { webchat } = await response.json();
+
+        window.VdkEdgeWebchat?.mount({
+          ...webchat,
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "790c532a-e0df-4d3d-8716-4941886ce3c8",
+        });
+      } catch (error) {
+        console.error("Prosper AI :", error);
+        window.__prosperAiLoading = false;
+      }
+    };
+
+    script.onerror = () => {
+      console.error("Impossible de charger Prosper AI.");
+      window.__prosperAiLoading = false;
+    };
+
+    document.body.appendChild(script);
+  }, []);
+
+  return (
+    <div className="fixed bottom-24 right-3 sm:right-6 z-[9998] pointer-events-none max-w-[calc(100vw-5rem)]">
+      <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#D4AF37]/60 bg-[#111111]/95 px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_0_25px_rgba(212,175,55,0.18)] backdrop-blur-md">
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4AF37] opacity-60" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D4AF37]" />
+        </span>
+        <Bot className="h-4 w-4 text-[#D4AF37]" />
+        <span className="text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap">
+          Besoin d'aide ? <span className="text-[#D4AF37]">Prosper AI</span>
+        </span>
+        <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+      </div>
+    </div>
+  );
+}
+
+
+
+===== src\components\sections\About.tsx =====
+"use client";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { useRef } from "react";
+import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+
+export function About() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  // Stats dérivées du contenu réel (aucun chiffre inventé)
+  const projectCount: number = projects.length;
+  const techCount: number = Object.keys(t.skills.items).length;
+  const domainCount: number = Object.keys(t.skills.categories).length;
+
+  const stats = [
+    { value: String(projectCount), label: projectCount === 1 ? t.about.singleProject : t.about.multipleProjects },
+    { value: String(techCount), label: t.about.technologies },
+    { value: String(domainCount), label: t.about.domains },
+  ];
+
+  return (
+    <section id="about" className="relative pb-24 lg:pb-32 scroll-mt-24">
+      <SectionHeader id="about" index="01" />
+      <div className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        {/* Texte éditorial */}
+        <div>
+          {t.about.description.map((p: string, i: number) => (
+            <motion.p
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+              className="text-mist leading-relaxed text-lg mb-6"
+            >
+              {p}
+            </motion.p>
+          ))}
+        </div>
+
+        {/* Stats + philosophie */}
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {stats.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: i * 0.1 }}
+                className="glass-strong rounded-xl p-6 border border-white/10 text-center"
+              >
+                <div className="text-4xl font-display font-bold text-gold">{s.value}</div>
+                <div className="mt-2 text-sm text-mist">{s.label}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass rounded-2xl p-6 border border-white/10"
+          >
+            <h3 className="text-lg font-display font-semibold text-pearl mb-2">
+              {t.about.philosophy}
+            </h3>
+            <p className="text-mist text-sm leading-relaxed">{t.about.philosophyDesc}</p>
+          </motion.div>
+
+          {/* Centres d'intérêt */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass rounded-2xl p-6 border border-white/10"
+          >
+            <h3 className="text-lg font-display font-semibold text-pearl mb-4">
+              Centres d'intérêt
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {profile.interests.map((interest, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1 rounded-full border border-white/10 bg-carbon/60 text-xs font-medium text-mist"
+                >
+                  {interest}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+===== src\components\sections\Contact.tsx =====
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, CheckCircle, Copy, XCircle, Github, Linkedin, X } from "lucide-react";
+import { useI18n } from "@/i18n/I18nContext";
+import { MagneticButton } from "@/components/common/MagneticButton";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { site } from "@/config/site";
+import { configuredSocials } from "@/config/site";
+
+export function Contact() {
+  const { dict } = useI18n();
+  const t = dict;
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState<{
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }>({ name: "", email: "", subject: "", message: "" });
+  const [errors, setErrors] = useState<{
+    name?: string;
+    email?: string;
+    subject?: string;
+    message?: string;
+  }>({});
+
+  const validate = (): boolean => {
+    const newErrors: Record<string, string> = {};
+    if (!form.name.trim()) newErrors.name = t.contact.form.validation.nameRequired;
+    if (!form.email.trim()) newErrors.email = t.contact.form.validation.emailRequired;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      newErrors.email = t.contact.form.validation.emailInvalid;
+    if (!form.subject.trim()) newErrors.subject = t.contact.form.validation.subjectRequired;
+    if (!form.message.trim() || form.message.length < 20)
+      newErrors.message = t.contact.form.validation.messageMin;
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate() || sending) return;
+
+    setSending(true);
+    setSendError("");
+    setSubmitted(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) throw new Error(result.error || "Échec de l'envoi.");
+
+      setSubmitted(true);
+      setForm({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Erreur lors de l'envoi.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <section id="contact" className="relative pb-24 lg:pb-32 scroll-mt-24">
+      <SectionHeader id="contact" index="06" />
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="mb-8">
+          <h3 className="text-2xl font-display font-semibold text-pearl mb-2">
+            {t.contact.title}
+          </h3>
+          <p className="text-mist text-sm">{t.contact.subtitle}</p>
+        </div>
+
+        {/* Formulaire */}
+        <form onSubmit={handleSubmit} className="mt-8 glass rounded-2xl p-8 border border-white/10 space-y-6 max-w-md">
+          {errors.name && <p className="text-red-dim text-xs">{errors.name}</p>}
+          {errors.email && <p className="text-red-dim text-xs">{errors.email}</p>}
+          {errors.subject && <p className="text-red-dim text-xs">{errors.subject}</p>}
+          {errors.message && <p className="text-red-dim text-xs">{errors.message}</p>}
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-mist mb-2">
+                {t.contact.form.name}
+              </label>
+              <input
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value.trim() })}
+                placeholder={t.contact.form.name}
+                required
+                className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-mist mb-2">
+                {t.contact.form.email}
+              </label>
+              <input
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value.trim() })}
+                placeholder="votre@email.com"
+                type="email"
+                required
+                className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm text-mist mb-2">
+              {t.contact.form.subject}
+            </label>
+            <input
+              value={form.subject}
+              onChange={(e) => setForm({ ...form, subject: e.target.value.trim() })}
+              placeholder={t.contact.form.subject}
+              required
+              className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-mist mb-2">
+              {t.contact.form.message}
+            </label>
+            <textarea
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value.trim() })}
+              placeholder={t.contact.form.message}
+              rows={4}
+              required
+              className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft resize-none"
+            />
+          </div>
+
+          {sendError && <p role="alert" className="text-red-dim text-sm">{sendError}</p>}
+          <MagneticButton type="submit" className="w-full py-4 text-base font-semibold !bg-[#D4AF37] !text-[#080808] border border-[#D4AF37] shadow-[0_0_22px_rgba(212,175,55,0.22)] hover:!bg-[#E7C65A] hover:shadow-[0_0_30px_rgba(212,175,55,0.38)] transition-all duration-300 disabled:opacity-60">
+            {sending ? "Envoi en cours..." : t.contact.form.send}
+          </MagneticButton>
+        </form>
+
+        {/* Confirmation */}
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-8 rounded-2xl p-6 border border-violet-soft/30 bg-violet-soft/5 text-center"
+          >
+            <CheckCircle className="w-10 h-10 mx-auto text-violet-soft mb-3" strokeWidth={2} />
+            <p className="text-pearl">{t.contact.form.success}</p>
+          </motion.div>
+        )}
+
+        {/* Bouton WhatsApp - pas de téléphone en clair */}
+        <div className="mt-8">
+          <a
+            href="https://wa.me/22872220532"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-4 rounded-lg border border-gold/50 bg-gold text-void text-base font-medium flex items-center justify-center gap-2 hover:bg-gold-soft hover:shadow-[0_0_20px_rgba(214,179,106,0.4)] transition-all"
+            aria-label="Discuter sur WhatsApp"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 2H7c-3.31 0-6 2.69-6 6v10c0 3.31 2.69 6 6 6s6-2.69 6-6V8c0-3.31-2.69-6-6-6zm16.06 4.61L13.1 3l-1.18 1.18L6 16l5.9 5.9L17 21.06l4.05-4.05zM12 4.17L15.12 7.3L12 10.45l-3.12 3.11L5.06 5.06L8.94 8.94L12 4.17z" />
+            </svg>
+            Me contacter sur WhatsApp
+          </a>
+        </div>
+
+        {/* Adresse email */}
+        <div className="mt-6">
+          <a
+            href="mailto:alagboprosper11@gmail.com"
+            className="text-sm text-violet-soft hover:text-pearl transition-colors"
+            aria-label="Envoyer un email"
+          >
+            alagboprosper11@gmail.com
+          </a>
+        </div>
+
+        {/* Réseaux sociaux */}
+        <div className="mt-8">
+          <h4 className="text-sm font-display font-semibold uppercase tracking-wider text-dim mb-4">
+            Réseaux sociaux
+          </h4>
+          <div className="flex gap-3">
+            {configuredSocials.map((s) => {
+              const Icon = {
+                github: Github,
+                linkedin: Linkedin,
+                x: X,
+              }[s.id];
+              if (!Icon || !s.href) return null;
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg border border-white/10 bg-carbon/80 flex items-center justify-center text-mist hover:text-violet-soft hover:border-violet-soft/60 transition-all glass"
+                  aria-label={s.label}
+                >
+                  <Icon size={18} strokeWidth={1.6} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+===== src\components\sections\Experience.tsx =====
+"use client";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+import { SectionHeader } from "@/components/common/SectionHeader";
+
+export function Experience() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  return (
+    <section id="experience" className="relative pb-24 lg:pb-32 scroll-mt-24">
+      <SectionHeader id="experience" index="04" />
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="relative grid-cols-2 gap-12 md:grid-cols-1">
+          {/* Timeline vertical line */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-white/10 via-white/5 to-transparent opacity-60">
+            <div
+              className="absolute -left-1/2 -top-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[9px] font-black text-gold mb-4"
+            >
+              {t.experience.timeline[0].year}
+            </div>
+          </div>
+
+          {/* Timeline entries */}
+          {t.experience.timeline.map((entry, i) => (
+            <motion.div
+              key={entry.year}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              className="flex items-start gap-4"
+            >
+              {/* Year badge */}
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[9px] font-black text-void">
+                {entry.year}
+              </div>
+              <div className="w-px h-14 bg-gradient-to-b from-white/15 via-white/5 to-transparent ml-4" />
+
+              {/* Content */}
+              <div className="w-full">
+                <h4 className="text-lg font-display font-bold text-pearl">{entry.title}</h4>
+                <p className="text-sm text-mist mt-1">{entry.role}</p>
+                <div className="mt-3 space-y-2 text-dim text-sm">
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="text-dim"
+                  >
+                    {entry.description}
+                  </motion.p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+===== src\components\sections\Hero.tsx =====
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Mail } from "lucide-react";
+import { useI18n } from "@/i18n/I18nContext";
+import { MagneticButton } from "@/components/common/MagneticButton";
+import { ScrollIndicator } from "@/components/common/ScrollIndicator";
+import { HeroOrb } from "@/components/three/HeroOrb";
+import { site } from "@/config/site";
+
+export function Hero() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  // Opacité selon le défilement (parallaxe subtile)
+  const { scrollY } = useScroll();
+  const fadeOut = useTransform(scrollY, [0, 400], [1, 0]);
+
+  return (
+    <section id="home" className="relative pt-32 md:pt-48 pb-24 md:pb-32 overflow-hidden">
+      {/* Zone centrale sombre derrière le contenu */}
+      <div className="absolute inset-0 -z-10 pointer-events-none center-dark" />
+
+      {/* Orbe 3D + halos */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] md:w-[1000px] md:h-[1000px]">
+          <HeroOrb />
+        </div>
+        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-gold/10 blur-[120px] rounded-full" />
+        <div className="absolute bottom-1/5 right-1/5 w-[500px] h-[500px] bg-violet/10 blur-[140px] rounded-full" />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 text-center">
+        {/* Badge de disponibilité */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-carbon/80 px-4 py-1.5 text-xs font-medium text-gold glass mb-8"
+        >
+          <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+          {t.hero.availability}
+        </motion.div>
+
+        {/* Nom + Signature */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="mb-6"
+        >
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-black tracking-tighter text-pearl leading-tight">
+            ALAGBO AMOUR PROSPER
+          </h1>
+          <span className="block mt-2 text-[12px] md:text-[14px] uppercase tracking-[0.3em] font-display font-semibold text-gold/90">
+            ELprospito · DEVELOPER · AI ENTHUSIAST
+          </span>
+        </motion.div>
+
+        {/* Titre principal */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mt-4 md:mt-6 text-4xl md:text-5xl font-display font-black tracking-tight leading-tight text-pearl mb-8"
+        >
+          {t.hero.headline}
+        </motion.h2>
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mt-2 text-lg md:text-xl text-pearl/90 leading-relaxed max-w-2xl mx-auto mb-10 md:mb-12"
+        >
+          {t.hero.subhead}
+        </motion.p>
+
+        {/* Boutons CTA */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <MagneticButton
+            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+            className="px-8 py-4 text-base font-semibold bg-gold text-void hover:bg-gold-soft shadow-[0_0_25px_rgba(214,179,106,0.4)] transition-all"
+          >
+            <span className="flex items-center gap-2">
+              {t.hero.ctaProjects}
+              <ArrowRight size={20} strokeWidth={2} />
+            </span>
+          </MagneticButton>
+          {site.email ? (
+            <a
+              href={`mailto:${site.email}`}
+              className="px-8 py-4 text-base font-semibold glass hover:bg-carbon/80 transition-all flex items-center gap-2"
+            >
+              <Mail size={20} strokeWidth={2} />
+              {t.hero.ctaContact}
+            </a>
+          ) : (
+            <a
+              href="#contact"
+              className="px-8 py-4 text-base font-semibold glass hover:bg-carbon/80 transition-all flex items-center gap-2"
+            >
+              {t.hero.ctaContact}
+            </a>
+          )}
+        </div>
+
+        <ScrollIndicator />
+      </div>
+    </section>
+  );
+}
+
+
+===== src\components\sections\Intro.tsx =====
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+
+interface IntroProps {
+  t: ReturnType<typeof useI18n>["dict"];
+  onFinish: () => void;
+}
+
+/**
+ * Écran d'introduction immersif : chargement élégant
+ * puis transition vers la page principale.
+ */
+export function Intro({ t, onFinish }: IntroProps) {
+  const [progress, setProgress] = useState(0);
+  const [exiting, setExiting] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  // Simulation de chargement 0→100 en ~1.6s
+  useEffect(() => {
+    const duration = 1600;
+    const start = performance.now();
+    let raf: number;
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / duration, 1);
+      setProgress(p);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        timer.current = window.setTimeout(() => setExiting(true), 250);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  // Transition vers la page principale après le masque qui se resserre
+  useEffect(() => {
+    if (exiting) {
+      const t = window.setTimeout(onFinish, 800);
+      return () => clearTimeout(t);
+    }
+  }, [exiting, onFinish]);
+
+  // Bloque le scroll pendant l'intro
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] bg-void flex flex-col items-center justify-center"
+      aria-hidden={!exiting}
+    >
+      {/* Décor radial qui s'agrandit */}
+      <motion.div
+        initial={{ scale: 1, opacity: 0.6 }}
+        animate={{ scale: 1.6, opacity: exiting ? 0 : 0.6 }}
+        transition={{ duration: 2, ease: "easeOut" }}
+        className="absolute inset-0 -z-1 bg-gradient-to-br from-violet/15 via-transparent to-gold/10 blur-[200px] rounded-full"
+      />
+
+      <div className="relative z-10 flex flex-col items-center gap-6">
+        <div className="w-24 h-24 rounded-2xl border border-white/10 bg-carbon/80 glass flex items-center justify-center shadow-[0_0_40px_rgba(201,165,95,0.25)]">
+          <span className="text-3xl">✦</span>
+        </div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="text-4xl md:text-6xl font-display font-black text-pearl tracking-tighter"
+        >
+          {t.intro.name}
+        </motion.h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="text-xl text-mist font-medium tracking-wider uppercase letter-spacing-widest"
+        >
+          {t.intro.tagline}
+        </motion.div>
+
+        {/* Barre de progression */}
+        <div className="mt-10 w-64 h-1 bg-white/5 rounded-full overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${progress * 100}%` }}
+            transition={{ duration: 1.6, ease: "easeOut" }}
+            className="h-full bg-gradient-to-r from-gold to-violet shadow-[0_0_15px_rgba(201,165,95,0.6)]"
+          />
+        </div>
+      </div>
+
+      {/* Masque de transition qui se resserre vers le centre */}
+      <motion.div
+        className="fixed inset-0 bg-void pointer-events-none"
+        style={{
+          clipPath: `circle(${progress * 600 + 100}% at 50% 50%)`,
+        }}
+        animate={{ opacity: exiting ? 0 : 1 }}
+        transition={{ duration: 0.8 }}
+      />
+    </div>
+  );
+}
+
+
+===== src\components\sections\Lab.tsx =====
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { useI18n } from "@/i18n/I18nContext";
+
+/**
+ * Labo expérimental : trois mini-expériences interactives.
+ * Particules (2D canvas), Cube (CSS 3D), Démo IA (règles + choix rapide).
+ */
+export function Lab() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  return (
+    <section id="lab" className="relative pb-24 lg:pb-32 scroll-mt-24">
+      <SectionHeader id="lab" index="05" />
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-12"
+        >
+          <h3 className="text-2xl font-display font-semibold text-pearl">{t.lab.title}</h3>
+          <p className="mt-2 text-mist">{t.lab.subtitle}</p>
+        </motion.div>
+
+        {/* 1. Champ de particules */}
+        <ParticleLab />
+
+        {/* 2. Grille / cube 3D */}
+        <CubeLab />
+
+        {/* 3. Démo IA */}
+        <AiLab />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 1. Champ de particules 2D ---------- */
+function ParticleLab() {
+  const { dict } = useI18n();
+  const t = dict;
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const particlesRef = useRef<{ x: number; y: number; vx: number; vy: number; r: number; hue: number }[]>([]);
+  const w = useRef<number>(0);
+  const h = useRef<number>(0);
+  const mouse = { x: -9999, y: -9999 };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Initialisation
+    const init = () => {
+      const rect = canvas.getBoundingClientRect();
+      w.current = rect.width;
+      h.current = rect.height;
+      canvas.width = w.current;
+      canvas.height = h.current;
+      const count = Math.min(180, Math.max(65, Math.floor((w.current * h.current) / 7500)));
+      const data: typeof particlesRef.current = [];
+      for (let i = 0; i < count; i++) {
+        data.push({
+          x: Math.random() * w.current,
+          y: Math.random() * h.current,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: 1.4 + Math.random() * 1.4,
+          hue: 245 + Math.random() * 65, // range oranges/or/vert
+        });
+      }
+      particlesRef.current = data;
+    };
+
+    init();
+    window.addEventListener("resize", init);
+
+    // Mouvement souris
+    const onMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    };
+    const onLeave = () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    };
+    canvas.addEventListener("mousemove", onMove);
+    canvas.addEventListener("mouseleave", onLeave);
+
+    // Boucle d'animation
+    let raf: number;
+    const tick = () => {
+      ctx.clearRect(0, 0, w.current, h.current);
+      // Connexions subtiles
+      for (let i = 0; i < particlesRef.current.length; i++) {
+        for (let j = i + 1; j < particlesRef.current.length; j++) {
+          const dx = particlesRef.current[i].x - particlesRef.current[j].x;
+          const dy = particlesRef.current[i].y - particlesRef.current[j].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 10000) {
+            const alpha = Math.max(0, 1 - Math.sqrt(d2) / 80) * 0.22;
+            ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(particlesRef.current[i].x, particlesRef.current[i].y);
+            ctx.lineTo(particlesRef.current[j].x, particlesRef.current[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      // Mise à jour particules + attraction souris
+      for (const p of particlesRef.current) {
+        if (mouse.x > 0) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const d = Math.hypot(dx, dy);
+          if (d > 0 && d < 120) {
+            const f = (120 - d) / 120 * 0.08;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w.current) p.vx *= -1;
+        if (p.y < 0 || p.y > h.current) p.vy *= -1;
+        ctx.fillStyle = `hsla(${p.hue}, 85%, 68%, 0.85)`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      canvas.removeEventListener("mousemove", onMove);
+      canvas.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("resize", init);
+    };
+  }, []);
+
+  return (
+    <div className="mb-16">
+      <h4 className="text-lg font-display font-semibold text-pearl mb-4">
+        {t.lab.experiments[0].name}
+      </h4>
+      <p className="text-sm text-mist mb-4">{t.lab.experiments[0].description}</p>
+      <div
+        className="relative h-64 md:h-80 rounded-2xl border border-white/10 overflow-hidden glass"
+        onMouseEnter={() => canvasRef.current?.dispatchEvent(new MouseEvent("mousemove"))}
+      >
+        <canvas ref={canvasRef} className="w-full h-full" />
+      </div>
+      <p className="text-xs text-dim mt-2">• Déplacez le curseur pour influencer le champ.</p>
+    </div>
+  );
+}
+
+/* ---------- 2. Cube / grille 3D CSS ---------- */
+function CubeLab() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  return (
+    <div className="mb-16">
+      <h4 className="text-lg font-display font-semibold text-pearl mb-4">
+        {t.lab.experiments[1].name}
+      </h4>
+      <p className="text-sm text-mist mb-4">{t.lab.experiments[1].description}</p>
+
+      <div className="relative h-64 md:h-80 rounded-2xl border border-white/10 glass overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(160,130,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(160,130,255,.12) 1px, transparent 1px)",
+            backgroundSize: "38px 38px",
+          }}
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-br from-violet/10 via-transparent to-gold/10" />
+
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ perspective: "900px" }}>
+          <motion.div
+            className="relative w-40 h-40 md:w-52 md:h-52"
+            style={{ transformStyle: "preserve-3d" }}
+            animate={{ rotateX: [0, 360], rotateY: [0, 360] }}
+            transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+          >
+            <div className="absolute inset-0 rounded-full border border-violet-soft/70 shadow-[0_0_35px_rgba(150,110,255,0.2)]"
+              style={{ transform: "rotateY(65deg)" }} />
+            <div className="absolute inset-0 rounded-full border border-gold/70"
+              style={{ transform: "rotateX(65deg)" }} />
+            <div className="absolute inset-4 rounded-full border border-white/30"
+              style={{ transform: "rotateY(45deg) rotateX(45deg)" }} />
+            <div className="absolute inset-[28%] rounded-2xl border border-violet-soft bg-violet/20 shadow-[0_0_45px_rgba(160,120,255,0.45)]"
+              style={{ transform: "rotateX(45deg) rotateY(45deg)" }} />
+            <div className="absolute inset-0 flex items-center justify-center text-4xl text-gold"
+              style={{ transform: "translateZ(35px)" }}>
+              ◈
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="absolute top-[22%] left-[22%] w-2 h-2 rounded-full bg-gold shadow-[0_0_15px_#e8c77a]"
+          animate={{ y: [0, 18, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 4, repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute bottom-[25%] right-[23%] w-2 h-2 rounded-full bg-violet-soft shadow-[0_0_15px_#a78bfa]"
+          animate={{ y: [0, -20, 0], opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 5, repeat: Infinity }}
+        />
+
+        <div className="absolute bottom-4 left-5 text-[10px] tracking-[0.25em] text-mist/60">
+          INTERACTIVE 3D SYSTEM
+        </div>
+        <div className="absolute top-4 right-5 text-[10px] tracking-widest text-gold/70">
+          03D / LAB
+        </div>
+      </div>
+    </div>
+  );
+}
+/* ---------- 3. Démo IA (choix rapide + réponse textuelle) ---------- */
+const aiResponses: Record<string, string> = {
+  ai: "Intelligence artificielle : entraînement de modèles sur données pour prédire, générer ou automatiser.",
+  python: "Python : langage polyvalent pour backend, data, automatisation et IA.",
+  php: "PHP : langage robuste pour le développement web backend rapide.",
+  "full-stack": "Full-Stack : maîtrise frontend et backend, du HTML aux APIs.",
+  saas: "SaaS : logiciel en ligne : de l'idée au MRR via auth, billing, déploiement.",
+  email: "E-mail : votre adresse de contact configurée dans le footer.",
+};
+
+function AiLab() {
+  const { dict } = useI18n();
+  const t = dict;
+  const [input, setInput] = useState("");
+  const [output, setOutput] = useState<string | null>(null);
+
+  const respond = () => {
+    const query = input.trim().toLowerCase();
+    const key = Object.keys(aiResponses).find((k) => query.includes(k));
+    setOutput(key ? aiResponses[key] : null);
+  };
+
+  return (
+    <div className="mb-16">
+      <h4 className="text-lg font-display font-semibold text-pearl mb-4">
+        {t.lab.experiments[2].name}
+      </h4>
+      <p className="text-sm text-mist mb-4">{t.lab.experiments[2].description}</p>
+      <div className="glass rounded-2xl p-6 border border-white/10">
+        <div className="flex flex-wrap gap-2 mb-4">
+          {["ai", "python", "php", "full-stack", "saas", "email"].map((k) => (
+            <button
+              key={k}
+              onClick={() => setInput(k)}
+              className="text-xs px-3 py-1 rounded-full border border-white/10 bg-carbon/60 text-mist hover:text-violet-soft hover:border-violet-soft/50 transition-colors"
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && respond()}
+            className="flex-1 rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+            placeholder="Posez votre question…"
+            aria-label="Question à la démo IA"
+          />
+          <button
+            onClick={respond}
+            className="rounded-lg bg-gold text-void px-5 font-semibold hover:bg-gold-soft transition-colors"
+          >
+            Envoyer
+          </button>
+        </div>
+        {output && (
+          <div className="mt-4 p-4 rounded-xl bg-carbon/60 border border-white/10 text-sm text-pearl">
+            {output}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+===== src\components\sections\Projects.tsx =====
+"use client";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { projects, Project } from "@/data/projects";
+import Link from "next/link";
+
+export function Projects() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  // Dates utilisées uniquement pour le tri : aucune date inventée.
+  const projectDates: Record<string, number> = {
+    chronos: Date.UTC(2026, 2, 1),
+    recoverflow: Date.UTC(2026, 3, 1),
+    cvgen: Date.UTC(2026, 6, 1),
+    leadproof: Date.UTC(2027, 0, 1),
+  };
+
+  const compareProjects = (a: Project, b: Project, descending = false) => {
+    const dateA = projectDates[a.id];
+    const dateB = projectDates[b.id];
+
+    if (dateA === undefined && dateB === undefined) return 0;
+    if (dateA === undefined) return 1;
+    if (dateB === undefined) return -1;
+
+    return descending ? dateB - dateA : dateA - dateB;
+  };
+
+  // Grille : du plus récent au plus ancien.
+  const gridProjects = [...projects].sort(
+    (a, b) => compareProjects(a, b, true)
+  );
+
+  // Timeline : du plus ancien au plus récent.
+  const timelineProjects = [...projects].sort(
+    (a, b) => compareProjects(a, b)
+  );
+
+  return (
+    <section id="projects" className="relative pb-32 lg:pb-40 scroll-mt-24 overflow-hidden">
+      <SectionHeader id="projects" index="03" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        {/* Timeline chronologique */}
+        <div className="mb-24 relative">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[calc(100%-4rem)] bg-gradient-to-b from-white/10 via-white/5 to-transparent"
+          />
+          {timelineProjects.map((project, i) => (
+            <TimelineItem
+              key={project.id}
+              project={project}
+              index={i}
+              isLast={i === timelineProjects.length - 1}
+            />
+          ))}
+        </div>
+
+        {/* Grille des projets — du plus récent au plus ancien */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {gridProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <p className="text-dim text-sm">
+            {dict.projects.comingSoon || "D'autres projets arrivent…"}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TimelineItem({
+  project,
+  index,
+  isLast,
+}: {
+  project: Project;
+  index: number;
+  isLast: boolean;
+}) {
+  const { dict } = useI18n();
+  const t = dict;
+
+  // Couleurs par catégorie
+  const categoryColors: Record<string, string> = {
+    Géospatiale: "from-blue-500 to-teal-500",
+    SaaS: "from-gold to-amber-500",
+    Automatisation: "from-violet-500 to-purple-500",
+    "Intelligence artificielle": "from-fuchsia-500 to-pink-500",
+    Fintech: "from-emerald-500 to-teal-500",
+    "Website Reliability": "from-red-500 to-rose-500",
+  };
+
+  const colors = categoryColors[project.category] ?? "from-gold to-violet";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="relative pl-16 md:pl-20 mb-12"
+    >
+      {/* Point de timeline avec couleur de catégorie */}
+      <div className="absolute left-0 top-2 w-4 h-4 rounded-full bg-gradient-to-br {colors} border-2 border-void shadow-[0_0_12px_rgba(214,179,106,0.6)]" style={{ background: `linear-gradient(135deg, ${colors.split(" ")[1]}, ${colors.split(" ")[3]})` }} />
+      {!isLast && (
+        <div className="absolute left-0 top-6 w-px h-[calc(100%-1rem)] bg-white/10" />
+      )}
+
+      <div className="glass rounded-xl p-5 border border-white/10 hover:bg-carbon/50 hover:border-white/20 transition-colors">
+        <div className="flex items-start gap-3 mb-2">
+          <span className="text-xs font-display font-bold text-violet-soft uppercase tracking-wider">
+            {project.year}
+          </span>
+          <span className="ml-auto text-[10px] uppercase tracking-wider font-semibold text-dim">
+            {project.status}
+          </span>
+        </div>
+        <h4 className="font-display font-bold text-pearl mb-1">{project.name}</h4>
+        <p className="text-xs text-mist line-clamp-2">{project.description}</p>
+      </div>
+    </motion.div>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const { dict } = useI18n();
+  const t = dict;
+  const hasDemo = Boolean(project.demoUrl);
+  const yearLabel = project.year.includes("Non vérifiée")
+    ? "Date à compléter"
+    : project.year;
+
+  // Couleurs de la carte selon la catégorie
+  const categoryAccent: Record<string, { border: string; bg: string; text: string }> = {
+    Géospatiale: { border: "border-blue-500/30", bg: "bg-blue-500/10", text: "text-blue-400" },
+    SaaS: { border: "border-gold/30", bg: "bg-gold/10", text: "text-gold" },
+    Automatisation: { border: "border-violet/30", bg: "bg-violet/10", text: "text-violet-soft" },
+    Fintech: { border: "border-emerald/30", bg: "bg-emerald/10", text: "text-emerald-400" },
+    "Website Reliability": { border: "border-rose/30", bg: "bg-rose/10", text: "text-rose-400" },
+  };
+
+  const accent = categoryAccent[project.category] ?? categoryAccent["SaaS"];
+
+  return (
+    <motion.div
+      whileHover={{ y: -6 }}
+      className={`group relative rounded-2xl p-8 border ${accent.border} bg-carbon/40 backdrop-blur-sm hover:bg-carbon/60 hover:border-white/30 transition-all duration-300 overflow-hidden`}
+    >
+      {/* Badge catégorie - haut gauche */}
+      <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold ${accent.bg} ${accent.text} border ${accent.border}`}>
+        {project.category}
+      </div>
+
+      {/* Numéro du projet - haut droite */}
+      <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-gradient-to-br from-gold to-violet flex items-center justify-center text-[10px] font-display font-black text-void tracking-tighter shadow-[0_0_15px_rgba(214,179,106,0.4)]">
+        {project.featuredNumber ?? "?"}
+      </div>
+
+      {/* Illustration - si disponible */}
+      {project.illustration && (
+        <div className="mb-6 aspect-video rounded-xl bg-gradient-to-br from-white/5 via-transparent to-white/5 overflow-hidden border border-white/5">
+          <img
+            src={project.illustration}
+            alt={`${project.name} - illustration`}
+            className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500"
+            loading="lazy"
+          />
+        </div>
+      )}
+
+      <div className="relative z-10">
+        <h3 className="text-xl font-display font-bold tracking-tight text-pearl mb-3">
+          {project.name}
+        </h3>
+        <p className="text-sm text-dim leading-relaxed line-clamp-3 mb-4">
+          {project.description}
+        </p>
+      </div>
+
+      {/* Date de création */}
+      <div className="flex items-center gap-2 mb-5 text-sm">
+        <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+        <span className="font-medium text-mist">Créé : {yearLabel}</span>
+      </div>
+
+      {/* Technologies */}
+      <div className="flex flex-wrap gap-2 mb-6">
+        {project.technologies.map((tech) => (
+          <span
+            key={tech}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-medium bg-carbon/60 text-pearl border border-white/5"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      {/* Statut avec indicateur visuel */}
+      <div className="flex items-center gap-2 mb-6">
+        <StatusIndicator status={project.status} />
+      </div>
+
+      {/* Bouton d'action */}
+      <div className="mt-auto pt-6 border-t border-white/5">
+        {hasDemo && project.demoUrl ? (
+          <Link
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-3.5 rounded-lg border border-gold/50 bg-gold text-void text-sm font-semibold flex items-center justify-center gap-2 hover:bg-gold-soft hover:shadow-[0_0_20px_rgba(214,179,106,0.4)] transition-all"
+          >
+            {t.projects.demo || "Voir la démo"}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </Link>
+        ) : (
+          <button
+            disabled
+            className="w-full py-3.5 rounded-lg border border-white/10 bg-carbon/60 text-sm font-semibold text-dim cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            {project.status === "En développement" ? "En développement" : "Bientôt disponible"}
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function StatusIndicator({ status }: { status: string }) {
+  const statusConfig: Record<string, { color: string; text: string; pulse: boolean }> = {
+    "En ligne": { color: "bg-green-500", text: "En ligne", pulse: true },
+    "Landing page publique": { color: "bg-amber-500", text: "Landing page publique", pulse: true },
+    "En développement": { color: "bg-violet-500", text: "En développement", pulse: false },
+    "Expérimental": { color: "bg-blue-500", text: "Expérimental", pulse: false },
+  };
+
+  const config = statusConfig[status] ?? { color: "bg-gray-500", text: status, pulse: false };
+
+  return (
+    <span className={`flex items-center gap-2 text-xs uppercase tracking-wider font-medium ${config.text.includes("En ligne") || config.text.includes("Landing") ? "text-green-400" : config.text.includes("développement") ? "text-violet-soft" : "text-blue-400"}`}>
+      <span className={`w-2 h-2 rounded-full ${config.color} ${config.pulse ? "animate-pulse" : ""} shadow-[0_0_8px_${config.color.replace("bg-", "")}]`} />
+      {config.text}
+    </span>
+  );
+}
+
+
+===== src\components\sections\Skills.tsx =====
+"use client";
+import React from "react";
+
+import { motion } from "framer-motion";
+import { useI18n } from "@/i18n/I18nContext";
+import { SectionHeader } from "@/components/common/SectionHeader";
+
+interface SkillItem {
+  name: string;
+  desc: string;
+}
+
+/**
+ * Compétences avec cartes interactives : grille 2→4 cols,
+ * hover lift, progress bar animée et icône couleur par catégorie.
+ */
+export function Skills() {
+  const { dict } = useI18n();
+  const t = dict;
+
+  const groups: {
+    title: string;
+    items: SkillItem[];
+  }[] = [
+    {
+      title: t.skills.categories.frontend,
+      items: [
+        { name: t.skills.items.html.name, desc: t.skills.items.html.desc },
+        { name: t.skills.items.css.name, desc: t.skills.items.css.desc },
+        { name: t.skills.items.js.name, desc: t.skills.items.js.desc },
+        { name: t.skills.items.react.name, desc: t.skills.items.react.desc },
+      ],
+    },
+    {
+      title: t.skills.categories.backend,
+      items: [
+        { name: t.skills.items.python.name, desc: t.skills.items.python.desc },
+        { name: t.skills.items.php.name, desc: t.skills.items.php.desc },
+        { name: t.skills.items.node.name, desc: t.skills.items.node.desc },
+      ],
+    },
+    {
+      title: t.skills.categories.ai,
+      items: [
+        { name: t.skills.items.ai.name, desc: t.skills.items.ai.desc },
+        { name: t.skills.items.automation.name, desc: t.skills.items.automation.desc },
+      ],
+    },
+    {
+      title: t.skills.categories.saas,
+      items: [
+        { name: t.skills.items.saas.name, desc: t.skills.items.saas.desc },
+        { name: t.skills.items.deploy.name, desc: t.skills.items.deploy.desc },
+      ],
+    },
+  ];
+
+  return (
+    <section id="skills" className="relative pb-24 lg:pb-32 scroll-mt-24">
+      <SectionHeader id="skills" index="02" />
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        {groups.map((group) => (
+          <div key={group.title} className="mb-16">
+            <h3 className="mb-6 text-xl font-display font-semibold text-violet-soft tracking-tight">
+              {group.title}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {group.items.map((skill) => (
+                <SkillCard key={skill.name} skill={skill} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SkillCard({
+  skill,
+}: {
+  skill: SkillItem;
+}) {
+  const [isHovered, setIsHovered] = React.useState(false);
+
+  return (
+    <motion.div
+      whileHover={{ scale: 1.05, y: -4 }}
+      className="glass rounded-xl p-5 border border-white/10 group-hover:border-violet-soft/40 transition-all duration-300 group"
+    >
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-9 h-9 rounded-lg border border-white/10 bg-carbon/80 flex items-center justify-center shadow-[0_0_12px_rgba(255,255,255,0.05)]">
+          {skill.name.charAt(0)}
+        </div>
+        <h4 className="font-display font-semibold text-pearl">{skill.name}</h4>
+      </div>
+      <p className="text-xs text-dim leading-relaxed mb-3">{skill.desc}</p>
+
+      {/* Progress bar interactive (0%→100% au hover) */}
+      <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden group-hover:bg-white/10 transition-colors">
+        <motion.div
+          animate={{ width: 85 }}
+          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          className="h-full rounded-full bg-gradient-to-r from-gold to-violet shadow-[0_0_8px_rgba(255,255,255,0.15)]"
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+
+===== src\components\three\AuroraOrbs.tsx =====
+"use client";
+
+/**
+ * Orbes lumineux de fond (CSS) — orbs de dégradés flous doré/violet
+ * avec animations de drift (keyframes définies dans globals.css).
+ */
+export function AuroraOrbs() {
+  return (
+    <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+      <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-gold/10 blur-[100px] animate-drift" />
+      <div className="absolute bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-violet/10 blur-[140px] animate-drift" />
+      <div className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full bg-pearl/5 blur-[120px] animate-drift" />
+    </div>
+  );
+}
+
+
+===== src\components\three\GridBackground.tsx =====
+"use client";
+
+/**
+ * Grille futuriste en perspective (CSS) — rendue via .bg-grid et un dégradé
+ * vertical pour donner une illusion de profondeur. Plus légère que WebGL.
+ */
+export function GridBackground() {
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 -z-10 pointer-events-none mask-fade-edges bg-grid"
+      style={{
+        backgroundImage: `
+          linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+          linear-gradient(to top, rgba(5,5,8,1) 0%, rgba(5,5,8,0) 60%)
+        `,
+        backgroundSize: "72px 72px, 72px 72px, 100% 100%",
+      }}
+    />
+  );
+}
+
+
+===== src\components\three\HeroOrb.tsx =====
+"use client";
+
+import { useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+
+/**
+ * Orbe nébuleuse interactive du Hero : shader simplex-noise, couleurs
+ * doré → violet, influence souris, additive blending. Créé via ShaderMaterial
+ * "primitive" pour éviter les soucis de typage JSX avec extend().
+ */
+
+const vertexShader = /* glsl */ `
+  varying vec3 vPos;
+  void main() {
+    vPos = position;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const fragmentShader = /* glsl */ `
+  precision highp float;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
+  uniform vec3 uColorC;
+  varying vec3 vPos;
+
+  // Simplex noise 3D compact
+  vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+  vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+  float snoise(vec3 v) {
+    const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+    vec3 i  = floor(v + dot(v, C.yyy));
+    vec3 x0 = v - i + dot(i, C.xxx);
+    vec3 g = step(x0.yzx, x0.xyz);
+    vec3 l = 1.0 - g;
+    vec3 i1 = min(g.xyz, l.zxy);
+    vec3 i2 = max(g.xyz, l.zxy);
+    vec3 x1 = x0 - i1 + C.xxx;
+    vec3 x2 = x0 - i2 + C.yyy;
+    vec3 x3 = x0 - D.yyy;
+    i = mod289(i);
+    vec4 p = permute(permute(permute(
+      i.z + vec4(0.0, i1.z, i2.z, 1.0))
+      + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+      + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+    float n_ = 1.0/7.0;
+    vec3 ns = n_ * D.wyz - D.xzx;
+    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+    vec4 x_ = floor(j * ns.z);
+    vec4 y_ = floor(j - 7.0 * x_);
+    vec4 x = x_ * ns.x + ns.yyyy;
+    vec4 y = y_ * ns.x + ns.yyyy;
+    vec4 h = 1.0 - abs(x) - abs(y);
+    vec4 b0 = vec4(x.xy, y.xy);
+    vec4 b1 = vec4(x.zw, y.zw);
+    vec4 s0 = floor(b0) * 2.0 + 1.0;
+    vec4 s1 = floor(b1) * 2.0 + 1.0;
+    vec4 sh = -step(h, vec4(0.0));
+    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+    vec3 p0 = vec3(a0.xy, h.x);
+    vec3 p1 = vec3(a0.zw, h.y);
+    vec3 p2 = vec3(a1.xy, h.z);
+    vec3 p3 = vec3(a1.zw, h.w);
+    vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+    vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+    m = m * m;
+    return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+  }
+
+  void main() {
+    vec3 pos = vPos;
+    float noise = snoise(pos * 1.8 + uTime * 0.15);
+    float noise2 = snoise(pos * 3.5 - uTime * 0.1);
+    float combined = noise * 0.6 + noise2 * 0.4;
+
+    float dist = length(pos.xy - uMouse * 0.4);
+    float mouseInfluence = smoothstep(0.8, 0.0, dist);
+
+    float alpha = smoothstep(0.25, 0.7, combined + mouseInfluence * 0.35);
+    alpha *= 0.7 + 0.3 * sin(uTime * 0.7 + combined * 6.28);
+
+    vec3 color = mix(uColorC, uColorA, smoothstep(0.0, 1.0, combined));
+    color = mix(color, uColorB, mouseInfluence * 0.6);
+
+    gl_FragColor = vec4(color, alpha * 0.45);
+  }
+`;
+
+function OrbMesh() {
+  const matRef = useRef<THREE.ShaderMaterial>(null);
+  const meshRef = useRef<THREE.Mesh>(null);
+  const mouse = useRef(new THREE.Vector2(0, 0));
+
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        uniforms: {
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(0, 0) },
+          uColorA: { value: new THREE.Color("#c9a55f") },
+          uColorB: { value: new THREE.Color("#8b5cf6") },
+          uColorC: { value: new THREE.Color("#f0eef5") },
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    []
+  );
+
+  // Suivi souris (coordonnées normalisées -1..1)
+  useMemo(() => {
+    if (typeof window === "undefined") return;
+    const onMove = (e: MouseEvent) => {
+      mouse.current.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+  }, []);
+
+  useFrame((state) => {
+    material.uniforms.uTime.value = state.clock.getElapsedTime();
+    material.uniforms.uMouse.value.lerp(mouse.current, 0.05);
+    if (meshRef.current) {
+      meshRef.current.rotation.y += 0.0015;
+    }
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[1.15, 96, 96]} />
+      <primitive object={material} attach="material" />
+    </mesh>
+  );
+}
+
+export function HeroOrb() {
+  return (
+    <div className="relative w-full h-full min-h-[480px] md:min-h-[600px] lg:min-h-[700px]">
+      <Canvas
+        camera={{ position: [0, 0, 3], fov: 45 }}
+        gl={{ alpha: true, antialias: true }}
+        dpr={[1, 1.75]}
+        style={{ width: "100%", height: "100%" }}
+      >
+        <OrbMesh />
+      </Canvas>
+    </div>
+  );
+}
+
+
+===== src\components\three\ParticlesBackground.tsx =====
+"use client";
+
+import { useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+
+/**
+ * Champ de particules TRÈS léger (~440 points, -80%) — rendu AdditiveBlending subtil.
+ * Taille réduite, opacité faible, vitesse lente. Z-index -10 garantit qu'elles restent DERRIÈRE le contenu.
+ */
+function ParticleSystem() {
+  const { geometry, material } = useMemo(() => {
+    const count = 440; // Réduit de 2200 à 440 (-80%)
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+
+    for (let i = 0; i < count; i++) {
+      // Distribution sphérique plus large pour aérer
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 15 + Math.random() * 20; // Plus loin de la caméra
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3 + 2] = r * Math.cos(phi);
+
+      // Taille TRÈS réduite
+      sizes[i] = 0.08 + Math.random() * 0.12; // Avant: 0.4-1.0
+
+      // Couleur gold/violet très désaturée
+      const mixRatio = (i / count) % 1;
+      const gx = 201 + (139 - 201) * mixRatio;
+      const gy = 165 + (92 - 165) * mixRatio;
+      const gz = 95 + (246 - 95) * mixRatio;
+      colors[i * 3] = (gx / 255) * 0.4; // Luminosité x0.4
+      colors[i * 3 + 1] = (gy / 255) * 0.4;
+      colors[i * 3 + 2] = (gz / 255) * 0.4;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geo.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
+
+    const mat = new THREE.PointsMaterial({
+      size: 0.6, // Avant: 1
+      sizeAttenuation: true,
+      transparent: true,
+      depthWrite: false,
+      depthTest: true, // Respecte la profondeur
+      blending: THREE.AdditiveBlending,
+      vertexColors: true,
+      opacity: 0.25, // Avant: 1 — très transparent
+    });
+
+    return { geometry: geo, material: mat };
+  }, []);
+
+  // Animation TRÈS lente
+  useFrame((state) => {
+    if (geometry) {
+      geometry.rotateX(0.00015); // Avant: 0.001
+      geometry.rotateY(0.00025); // Avant: 0.002
+    }
+  });
+
+  return <points geometry={geometry} material={material} />;
+}
+
+export function ParticlesBackground() {
+  return (
+    <div className="fixed inset-0 -z-20 pointer-events-none" aria-hidden="true">
+      <Canvas
+        camera={{ position: [0, 0, 35], fov: 35 }} // Caméra plus loin
+        gl={{ alpha: true, antialias: true }}
+        style={{ width: "100%", height: "100%" }}
+      >
+        {/* Pas de fond : le fond CSS (void) gère la couleur */}
+        <ParticleSystem />
+      </Canvas>
+    </div>
+  );
+}
+
+===== src\config\site.ts =====
+/**
+ * Configuration centrale du site.
+ * Renseignez ici vos vraies informations : aucune valeur inventÃ©e n'est affichÃ©e.
+ */
+
+export const site = {
+  name: "ALAGBO Amour Prosper",
+  pseudo: "ELprospito",
+  // âš ï¸ Renseignez votre vraie adresse e-mail ici (affichÃ©e dans Contact + copie).
+  // Laissez vide tant que non configurÃ©e : le bloc e-mail reste masquÃ©.
+  email: "alagboprosper11@gmail.com",
+
+  // âš ï¸ Renseignez vos vrais profils sociaux (URL complÃ¨tes https://...).
+  // Laissez vide pour masquer un lien â€” aucun lien fictif n'est affichÃ©.
+  socials: [
+    { id: "github", label: "GitHub", href: "" },
+    { id: "linkedin", label: "LinkedIn", href: "" },
+    { id: "x", label: "X (Twitter)", href: "" },
+  ],
+
+  // URL publique â€” surchargÃ©e par NEXT_PUBLIC_SITE_URL en production.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+} as const;
+
+export type SocialId = (typeof site.socials)[number]["id"];
+export const configuredSocials = site.socials.filter((s) => s.href.length > 0);
+
+
+
+===== src\data\profile.ts =====
+/**
+ * Configuration centrale des informations personnelles.
+ * Toute la donnée personnelle du portfolio vit ici — un seul fichier à modifier.
+ */
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface Profile {
+  name: "ALAGBO Amour Prosper";
+  pseudo: "ELprospito";
+  fullName: "ALAGBO Amour Prosper";
+  role: "Développeur Web & Créateur de produits numériques";
+  tagline: "Étudiant en informatique et créateur de solutions numériques.";
+  location: "Togo";
+  phone: "+228 72 22 05 32"; // Pour WhatsApp uniquement, jamais affiché en clair
+  whatsapp: "https://wa.me/22872220532";
+  email: "alagboprosper11@gmail.com";
+  bio: [
+    "Je suis ALAGBO Amour Prosper, étudiant en informatique et passionné par le développement et l'innovation technologique.",
+    "J'aime partir d'une idée, réfléchir à sa conception, développer une solution et la transformer progressivement en un produit utilisable.",
+    "À travers mes projets personnels, j'explore le développement web, les plateformes SaaS, l'intelligence artificielle et l'automatisation.",
+    "Mon objectif est de continuer à apprendre, expérimenter et construire des produits numériques utiles.",
+  ];
+  interests: [
+    "Développement web",
+    "Plateformes SaaS",
+    "Intelligence artificielle",
+    "Automatisation",
+    "Analyse géospatiale",
+  ];
+  philosophy: "Apprendre, construire, expérimenter et transformer les idées en solutions concrètes.";
+}
+
+export const profile: Profile = {
+  name: "ALAGBO Amour Prosper",
+  pseudo: "ELprospito",
+  fullName: "ALAGBO Amour Prosper",
+  role: "Développeur Web & Créateur de produits numériques",
+  tagline: "Étudiant en informatique et créateur de solutions numériques.",
+  location: "Togo",
+  phone: "+228 72 22 05 32",
+  whatsapp: "https://wa.me/22872220532",
+  email: "alagboprosper11@gmail.com",
+  bio: [
+    "Je suis ALAGBO Amour Prosper, étudiant en informatique et passionné par le développement et l'innovation technologique.",
+    "J'aime partir d'une idée, réfléchir à sa conception, développer une solution et la transformer progressivement en un produit utilisable.",
+    "À travers mes projets personnels, j'explore le développement web, les plateformes SaaS, l'intelligence artificielle et l'automatisation.",
+    "Mon objectif est de continuer à apprendre, expérimenter et construire des produits numériques utiles.",
+  ],
+  interests: [
+    "Développement web",
+    "Plateformes SaaS",
+    "Intelligence artificielle",
+    "Automatisation",
+    "Analyse géospatiale",
+  ],
+  philosophy: "Apprendre, construire, expérimenter et transformer les idées en solutions concrètes.",
+};
+
+export const socials: SocialLink[] = [
+  { id: "github", label: "GitHub", href: "" },
+  { id: "linkedin", label: "LinkedIn", href: "" },
+  { id: "x", label: "X (Twitter)", href: "" },
+];
+
+
+===== src\data\projects.ts =====
+/**
+ * Données centralisées des projets officiels.
+ * L'ajout d'un projet = ajout d'un objet ici — aucun composant visuel à modifier.
+ * Ordre : plus récent au plus ancien (grille principale).
+ * Timeline : chronologique (mars 2026 → janvier 2027).
+ */
+
+export type ProjectCategory =
+  | "SaaS"
+  | "Intelligence artificielle"
+  | "Développement web"
+  | "Automatisation"
+  | "Géospatiale"
+  | "Fintech"
+  | "Website Reliability"
+  | "Expérimental";
+
+export interface Project {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  longDescription: string;
+  category: ProjectCategory;
+  categories: ProjectCategory[];
+  technologies: string[];
+  status: "En ligne" | "En développement" | "Expérimental" | "Landing page publique";
+  demoUrl?: string;
+  githubUrl?: string;
+  year: string;
+  featured: boolean;
+  featuredNumber?: number;
+  illustration?: string; // chemin ou URL vers visuel
+}
+
+/**
+ * Données officielles — telles que confirmées.
+ * Ne pas modifier ces descriptions par des génériques.
+ */
+
+export const projects: Project[] = [
+  {
+    id: "chronos",
+    name: "Chronos",
+    slug: "chronos",
+    description:
+      "Application d'analyse géospatiale qui exploite les images satellitaires Sentinel-2 pour observer les évolutions du littoral.",
+    longDescription:
+      "Chronos est une application développée en Python avec Streamlit, qui exploite les images satellitaires Sentinel-2 pour analyser et observer les évolutions du littoral. Elle transforme les images satellitaires en informations géographiques exploitables afin de faciliter l'observation et l'analyse des contours du littoral.\n\nFonctionnalités clés :\n- Exploitation des bandes satellitaires Sentinel-2 B03 (vert) et B08 (proche infrarouge)\n- Analyse et détection des contours géographiques du littoral\n- Mesure de longueurs de côtes en kilomètres\n- Visualisations cartographiques interactives\n- Présentation de résultats géospatiaux structurés\n\nRésultats obtenus (exemple) :\n- 27 contours détectés d'au moins 0,3 km\n- 13,05 km pour le contour principal\n- 29,15 km de longueur totale mesurée",
+    category: "Géospatiale",
+    categories: ["Géospatiale", "Intelligence artificielle"],
+    technologies: ["Python", "Streamlit", "Sentinel-2", "analyse géospatiale", "traitement de données satellitaires"],
+    status: "En ligne",
+    demoUrl: "https://chronos-yv8mtvc4zrvvyn76s4ahxf.streamlit.app/",
+    year: "Mars 2026",
+    featured: true,
+    featuredNumber: 1,
+    illustration: "/images/projects/chronos-thumb.svg",
+  },
+  {
+    id: "recoverflow",
+    name: "RecoverFlow",
+    slug: "recoverflow",
+    description:
+      "Solution SaaS de récupération automatique des paiements échoués avec détection des échecs, relances automatiques et suivi des paiements récupérés.",
+    longDescription:
+      "RecoverFlow est un projet de solution SaaS destiné à aider les entreprises à récupérer les paiements échoués grâce à des mécanismes de relance automatisés.\n\nConcept et fonctionnalités travaillées :\n- Détection des paiements échoués sur Stripe\n- Relances automatiques avec séquences de rappels programmées\n- Emails de récupération personnalisés\n- Suivi des paiements récupérés en temps réel\n- Intégration Stripe envisagée ou travaillée selon l'état réel du produit\n\nPrésentation distincte :\n- Landing page publique disponible depuis avril 2026 à l'URL https://proe5545-del.github.io/recoverflow-landing/\n- Niveau réel d'avancement : landing page déployée, développement produit en cours\n- Le produit n'est pas encore lancé en tant que solution complète",
+    category: "SaaS",
+    categories: ["SaaS", "Fintech", "Automatisation"],
+    technologies: ["Stripe", "Next.js", "TypeScript", "Vercel"],
+    status: "Landing page publique",
+    demoUrl: "https://proe5545-del.github.io/recoverflow-landing/",
+    year: "Avril 2026",
+    featured: true,
+    featuredNumber: 2,
+    illustration: "/images/projects/recoverflow-thumb.svg",
+  },
+  {
+    id: "cvgen",
+    name: "CVGen",
+    slug: "cvgen",
+    description:
+      "Plateforme de génération de CV et de lettres de motivation assistée par intelligence artificielle.",
+    longDescription:
+      "CVGen est une plateforme de génération de CV et de lettres de motivation assistée par intelligence artificielle.\n\nFonctionnalités travaillées :\n- Génération de CV assistée par IA\n- Génération de lettres de motivation personnalisées\n- Score ATS (Applicant Tracking System) avec analyse de compatibilité\n- Optimisation des CV pour les systèmes de suivi des candidatures\n- Coach carrière avec suggestions de contenu\n- Plusieurs modèles de CV professionnels\n- Portfolio partageable en ligne\n- Export PDF et formats standards\n\nTechnologies connues :\n- Développement web (Next.js, React)\n- API et intégrations\n- Supabase (base de données, authentification)\n- Vercel (déploiement)",
+    category: "SaaS",
+    categories: ["SaaS", "Intelligence artificielle"],
+    technologies: ["Développement web", "API", "Supabase", "Vercel"],
+    status: "En ligne",
+    demoUrl: "https://cv-generator-gray-nine.vercel.app/",
+    year: "Juillet 2026",
+    featured: true,
+    featuredNumber: 3,
+    illustration: "/images/projects/cvgen-thumb.svg",
+  },
+  {
+    id: "cvgen-video",
+    name: "CVGen Video Tool",
+    slug: "cvgen-video",
+    description:
+      "Outil personnel de création et de montage automatisés de vidéos d'actualités technologiques pour YouTube et TikTok, grâce à l'intelligence artificielle.",
+    longDescription:
+      "CVGen Video Tool est mon outil personnel de création et de montage automatisés de vidéos d'actualités technologiques pour YouTube et TikTok, grâce à l'intelligence artificielle.\n\nFonctionnalités :\n- Sélection de sujets technologiques\n- Génération de scripts à partir de faits vérifiés\n- Traitement et structuration des informations\n- Génération de voix (Piper TTS)\n- Création de visuels IA (models Gemini / pollinations)\n- Montage vidéo automatisé (FFmpeg pipeline)\n- Ajout de musique et d'effets sonores\n- Production de vidéos courtes (vertical 9:16 pour TikTok/Shorts/Reels)\n- Interface en ligne de commande (CLI)\n- Exécution locale uniquement — aucune démonstration publique pour le moment\n\nTechnologies connues :\n- Python\n- Gemini (API Google Generative AI)\n- Piper TTS (voix off de qualité)\n- Automatisation et scripts workflow\n- Traitement vidéo (FFmpeg)\n- Sélection et téléchargement de médias\n\nNote : Le dossier local du projet est cvgen-video-tool. Statut : outil personnel fonctionnant en local, aucune démonstration publique actuellement.",
+    category: "Automatisation",
+    categories: ["Automatisation", "Intelligence artificielle"],
+    technologies: ["Python", "Gemini", "Piper TTS", "Automatisation", "Traitement vidéo"],
+    status: "Expérimental",
+    demoUrl: undefined,
+    year: "Septembre 2026",
+    featured: true,
+    featuredNumber: 4,
+    illustration: "/images/projects/cvgen-video-thumb.svg",
+  },
+  {
+    id: "leadproof",
+    name: "LeadProof",
+    slug: "leadproof",
+    description:
+      "Website Lead Journey Reliability Platform. Aide les entreprises à éviter de perdre des demandes commerciales à cause de problèmes techniques sur leurs sites Internet.",
+    longDescription:
+      "LeadProof est une plateforme de fiabilité du parcours des prospects sur les sites Internet.\n\nSa mission est d'aider les entreprises à détecter, comprendre et résoudre les problèmes techniques qui peuvent faire perdre des demandes commerciales. La plateforme propose :\n- Détection des fuites de conversion sur les sites web\n- Analyse des parcours utilisateur et des points de friction\n- Scoring de fiabilité des leads\n- Rapports automatisés des difficultés techniques\n- Surveillance en temps réel des parcours critiques\n\nPositionnement :\n- Website Lead Journey Reliability Platform\n- Signature : Detect. Understand. Resolve. Prove.\n- Statut : En développement\n- Déploiement prévu : janvier 2027\n\nLe projet n'est pas encore lancé. Aucune fonctionnalité n'est présentée comme opérationnelle.",
+    category: "SaaS",
+    categories: ["SaaS", "Website Reliability"],
+    technologies: ["Next.js", "TypeScript", "WebSockets", "Canvas/WebGL", "PostgreSQL", "Vercel"],
+    status: "En développement",
+    demoUrl: undefined,
+    year: "Janvier 2027 (prévu)",
+    featured: true,
+    featuredNumber: 5,
+    illustration: "/images/projects/leadproof-thumb.svg",
+  },
+];
+
+export function getProjectById(id: string): Project | undefined {
+  return projects.find((p) => p.id === id);
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return projects.filter((p) => p.featured);
+}
+
+
+
+===== src\i18n\I18nContext.tsx =====
+"use client";
+
+import { createContext, useContext, useState, useEffect } from "react";
+import { getDictionary, type Locale } from "./index";
+
+interface I18nValue {
+  locale: Locale;
+  setLocale: (l: Locale) => void;
+  dict: ReturnType<typeof getDictionary>;
+}
+
+const I18nContext = createContext<I18nValue | null>(null);
+
+export function I18nProvider({ children }: { children: React.ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>("fr");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("lang");
+    if (saved === "fr" || saved === "en") {
+      setLocaleState(saved);
+    }
+  }, []);
+
+  const setLocale = (l: Locale) => {
+    setLocaleState(l);
+    localStorage.setItem("lang", l);
+    document.documentElement.lang = l;
+  };
+
+  return (
+    <I18nContext.Provider value={{ locale, setLocale, dict: getDictionary(locale) }}>
+      {children}
+    </I18nContext.Provider>
+  );
+}
+
+export function useI18n(): I18nValue {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error("useI18n must be used within I18nProvider");
+  return ctx;
+}
+
+
+===== src\i18n\index.ts =====
+/**
+ * Architecture i18n prête pour FR (par défaut) et EN.
+ * Tous les textes du site passent par ce système — aucun texte "en dur" dans les composants.
+ */
+
+export type Locale = "fr" | "en";
+export const defaultLocale: Locale = "fr";
+export const locales: Locale[] = ["fr", "en"];
+
+export const dictionary = {
+  fr: {
+    nav: {
+      home: "Accueil",
+      about: "À propos",
+      skills: "Compétences",
+      projects: "Projets",
+      experience: "Parcours",
+      lab: "Digital Lab",
+      contact: "Contact",
+    },
+    intro: {
+      loading: "Initialisation…",
+      name: "ALAGBO Amour Prosper",
+      tagline: "ELprospito",
+      skip: "Passer",
+    },
+    hero: {
+      headline: "Je transforme les idées en produits numériques.",
+      subhead: "Étudiant en deuxième année de Licence en Intelligence artificielle à IPNET Institute of Technology, je conçois des applications, explore les nouvelles technologies et développe mes propres produits numériques.",
+      availability: "Étudiant en IA · Créateur de projets",
+      ctaProjects: "Explorer mes projets",
+      ctaContact: "Me contacter",
+      scrollHint: "Faire défiler",
+    },
+    about: {
+      title: "À propos",
+      subtitle: "Construire aujourd'hui les solutions de demain.",
+      singleProject: "projet personnel",
+      multipleProjects: "projets personnels",
+      technologies: "technologies utilisées",
+      domains: "domaines explorés",
+      philosophy: "Ma philosophie",
+      philosophyDesc:
+        "Apprendre, imaginer, construire et transformer les idées en solutions concrètes.",
+      description: [
+        "Je suis ALAGBO Amour Prosper, étudiant en informatique et passionné par le développement et l'innovation technologique.",
+        "J'aime partir d'une idée, réfléchir à sa conception, développer une solution et la transformer progressivement en un produit utilisable.",
+        "À travers mes projets personnels, j'explore le développement web, les plateformes SaaS, l'intelligence artificielle et l'automatisation.",
+        "Mon objectif est de continuer à apprendre, expérimenter et construire des produits numériques utiles.",
+      ],
+      stats: {
+        label: "Indicateurs",
+      },
+    },
+    skills: {
+      title: "Compétences",
+      subtitle: "Outils, langages et domaines que je maîtrise",
+      categories: {
+        frontend: "Développement Frontend",
+        backend: "Développement Backend & API",
+        ai: "Intelligence Artificielle",
+        saas: "Création SaaS & Produits numériques",
+        automation: "Automatisation & Scripting",
+        devops: "Déploiement & Infrastructure",
+      },
+      items: {
+        html: { name: "HTML5", desc: "Sémantique, accessibilité, SEO" },
+        css: { name: "CSS3 / Tailwind", desc: "Design systems, animations, responsive" },
+        js: { name: "JavaScript / TypeScript", desc: "ESNext, patterns modernes, type-safety" },
+        react: { name: "React / Next.js", desc: "App Router, RSC, performance" },
+        python: { name: "Python", desc: "Automatisation, data, backends IA" },
+        php: { name: "PHP / Laravel", desc: "API robustes, architecture modulaire" },
+        node: { name: "Node.js", desc: "Services haute performance, workers" },
+        ai: { name: "IA / LLMs", desc: "RAG, agents, fine-tuning, prompts" },
+        automation: { name: "Automatisation", desc: "Workflows, CI/CD, scripting" },
+        saas: { name: "Création SaaS", desc: "De l'idée au MRR : auth, billing, multi-tenant" },
+        deploy: { name: "Déploiement", desc: "Vercel, Docker, K8s, serverless, edge" },
+      },
+    },
+    projects: {
+      title: "Projets",
+      subtitle: "Produits conçus, développés et déployés",
+      cta: "Découvrir le projet",
+      demo: "Voir la démo",
+      description: "Description détaillée",
+      comingSoon: "Détails bientôt disponibles",
+      notFound: "Projet non trouvé",
+      featured: [
+        {
+          id: "cvgen",
+          name: "CVGen",
+          tagline: "Générateur intelligent de CV et lettres de motivation optimisés ATS",
+          description:
+            "Application SaaS complète : génération de CV/lettres par IA, optimisation mots-clés ATS, templates professionnels, export PDF, authentification, facturation Stripe. Stack : Next.js, React, TypeScript, Prisma, PostgreSQL, OpenAI, Tailwind, Vercel.",
+          tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI", "Stripe", "Tailwind"],
+          link: "https://cv-generator-gray-nine.vercel.app/",
+        },
+        {
+          id: "leadproof",
+          name: "LeadProof",
+          tagline: "Plateforme de fiabilité du parcours des prospects sur les sites web",
+          description:
+            "Outil B2B qui audite, trace et certifie le parcours utilisateur sur un site — détection de fuites, heatmaps, replay de sessions, scoring de fiabilité, rapports automatisés. Stack : Next.js, React, TypeScript, WebSockets, Canvas/WebGL, PostgreSQL, Vercel.",
+          tech: ["Next.js", "TypeScript", "WebSockets", "Canvas", "PostgreSQL", "Vercel"],
+          link: "",
+        },
+        {
+          id: "cvgen-video",
+          name: "CVGen Video Tool",
+          tagline: "Pipeline de création de vidéos d'actualités tech avec IA",
+          description:
+            "Workflow automatisé : veille tech → résumé IA → script → voix off (TTS) → montage vidéo → publication multi-plateformes. Orchestration par files d'attente, modèles de diffusion, API vidéo. Stack : Python, FastAPI, FFmpeg, Whisper, ElevenLabs, Celery, Redis, Docker.",
+          tech: ["Python", "FastAPI", "FFmpeg", "Whisper", "ElevenLabs", "Celery", "Redis", "Docker"],
+          link: "",
+        },
+        {
+          id: "recoverflow",
+          name: "Recoverflow",
+          tagline: "Expérience réelle — informations complémentaires à ajouter.",
+          description:
+            "Recherche des informations disponibles dans les fichiers et ressources du projet pour constituer la fiche complète.",
+          tech: [],
+          link: "",
+        },
+        {
+          id: "chronos",
+          name: "Chronos",
+          tagline: "Expérience réelle — informations complémentaires à ajouter.",
+          description:
+            "Analyse des informations disponibles dans les fichiers et ressources du projet pour constituer la fiche complète.",
+          tech: [],
+          link: "",
+        },
+      ],
+    },
+    experience: {
+      title: "Parcours",
+      subtitle: "Étapes clés, apprentissages et réalisations",
+      timeline: [
+        {
+          year: "2027 (prévu)",
+          title: "LeadProof — Développement du produit",
+          role: "Projet SaaS en développement",
+          description: "Conception d'une plateforme destinée à aider les entreprises à détecter les problèmes techniques qui empêchent leurs sites de recevoir correctement les demandes commerciales. Déploiement envisagé en janvier 2027.",
+        },
+        {
+          year: "Juillet 2026",
+          title: "CVGen — Générateur de CV IA",
+          role: "Créateur & Développeur",
+          description: "Création et déploiement d'une plateforme de génération de CV et de lettres de motivation assistée par intelligence artificielle, avec une attention particulière à la compatibilité ATS.",
+        },
+        {
+          year: "Avril 2026",
+          title: "RecoverFlow",
+          role: "Créateur de projet",
+          description: "Développement d'un projet autour de la récupération des paiements échoués et de l'automatisation des relances.",
+        },
+        {
+          year: "Mars 2026",
+          title: "Chronos — Analyse du littoral",
+          role: "Créateur & Développeur",
+          description: "Développement d'une application Python et Streamlit exploitant les images satellitaires Sentinel-2 pour analyser les contours du littoral et produire des visualisations géospatiales.",
+        },
+        {
+          year: "En cours",
+          title: "Licence 2 en Intelligence artificielle",
+          role: "Étudiant — IPNET Institute of Technology",
+          description: "Formation en intelligence artificielle, programmation et conception de solutions technologiques.",
+        },
+      ],
+    },
+    lab: {
+      title: "ELPROSPITO DIGITAL LAB",
+      subtitle: "Explorations visuelles, interactions 3D, démos IA",
+      experiments: [
+        {
+          id: "particles",
+          name: "Champ de particules",
+          description: "Champ de particules animé en Canvas 2D, avec connexions lumineuses et interaction avec le curseur.",
+        },
+        {
+          id: "grid3d",
+          name: "Grille 3D déformable",
+          description: "Composition géométrique 3D animée en CSS et Framer Motion.",
+        },
+        {
+          id: "ai-demo",
+          name: "Démo IA locale",
+          description: "Mini-démo interactive à réponses prédéfinies autour du développement et de la technologie.",
+        },
+      ],
+      comingSoon: "D'autres expériences arrivent…",
+    },
+    contact: {
+      title: "Contact",
+      subtitle: "Discutons de votre projet",
+      description:
+        "Vous avez une idée, un projet ou une opportunité ? Je suis ouvert aux collaborations, missions freelance, partenariats ou simples échanges.",
+      form: {
+        name: "Votre nom",
+        email: "Votre e-mail",
+        subject: "Sujet",
+        message: "Votre message",
+        send: "Envoyer",
+        sending: "Envoi…",
+        success: "Message envoyé ! Je vous répondrai sous peu.",
+        error: "Une erreur est survenue. Réessayez ou écrivez-moi directement.",
+        validation: {
+          nameRequired: "Le nom est requis",
+          emailRequired: "L'e-mail est requis",
+          emailInvalid: "Format d'e-mail invalide",
+          subjectRequired: "Le sujet est requis",
+          messageRequired: "Le message est requis",
+          messageMin: "Le message doit contenir au moins 20 caractères",
+        },
+      },
+      email: {
+        label: "Mon e-mail",
+        copy: "Copier",
+        copied: "Copié !",
+        copyLabel: "Copier l'adresse e-mail",
+        copiedLabel: "Copié",
+      },
+      socials: "Retrouvez-moi aussi sur :",
+    },
+    footer: {
+      rights: "Tous droits réservés.",
+      madeWith: "Construit avec",
+      by: "par",
+      signature: "Built with curiosity, creativity & technology.",
+    },
+  },
+  en: {
+    nav: {
+      home: "Home",
+      about: "About",
+      skills: "Skills",
+      projects: "Projects",
+      experience: "Experience",
+      lab: "Digital Lab",
+      contact: "Contact",
+    },
+    intro: {
+      loading: "Initializing…",
+      name: "ALAGBO Amour Prosper",
+      tagline: "ELprospito",
+      skip: "Skip",
+    },
+    hero: {
+      headline: "I turn ideas into digital products.",
+      subhead: "Second-year Artificial Intelligence student at IPNET Institute of Technology. I build applications, explore emerging technologies and develop my own digital products.",
+      availability: "AI Student · Digital Product Builder",
+      ctaProjects: "Explore Projects",
+      ctaContact: "Get in Touch",
+      scrollHint: "Scroll",
+    },
+    about: {
+      title: "About",
+      subtitle: "Building tomorrow's solutions today.",
+      singleProject: "personal project",
+      multipleProjects: "personal projects",
+      technologies: "technologies used",
+      domains: "areas explored",
+      philosophy: "My philosophy",
+      philosophyDesc:
+        "Learn, imagine, build and transform ideas into concrete solutions.",
+      description: [
+        "I'm ALAGBO Amour Prosper, a computer science student passionate about development and technological innovation.",
+        "I like to start from an idea, think about its design, develop a solution and progressively turn it into a usable product.",
+        "Through my personal projects, I explore web development, SaaS platforms, artificial intelligence and automation.",
+        "My goal is to keep learning, experimenting and building useful digital products.",
+      ],
+      stats: {
+        label: "Indicators",
+      },
+    },
+    skills: {
+      title: "Skills",
+      subtitle: "Tools, languages and domains I master",
+      categories: {
+        frontend: "Frontend Development",
+        backend: "Backend Development & API",
+        ai: "Artificial Intelligence",
+        saas: "SaaS & Digital Products",
+        automation: "Automation & Scripting",
+        devops: "Deployment & Infrastructure",
+      },
+      items: {
+        html: { name: "HTML5", desc: "Semantics, accessibility, SEO" },
+        css: { name: "CSS3 / Tailwind", desc: "Design systems, animations, responsive" },
+        js: { name: "JavaScript / TypeScript", desc: "ESNext, modern patterns, type-safety" },
+        react: { name: "React / Next.js", desc: "App Router, RSC, performance" },
+        python: { name: "Python", desc: "Automation, data, AI backends" },
+        php: { name: "PHP / Laravel", desc: "Robust APIs, modular architecture" },
+        node: { name: "Node.js", desc: "High-perf services, workers" },
+        ai: { name: "AI / LLMs", desc: "RAG, agents, fine-tuning, prompts" },
+        automation: { name: "Automation", desc: "Workflows, CI/CD, scripting" },
+        saas: { name: "SaaS Building", desc: "From idea to MRR: auth, billing, multi-tenant" },
+        deploy: { name: "Deployment", desc: "Vercel, Docker, K8s, serverless, edge" },
+      },
+    },
+    projects: {
+      title: "Projects",
+      subtitle: "Products designed, developed and deployed",
+      cta: "View Project",
+      demo: "View Demo",
+      description: "Detailed Description",
+      comingSoon: "Details coming soon",
+      notFound: "Project not found",
+      featured: [
+        {
+          id: "cvgen",
+          name: "CVGen",
+          tagline: "AI-powered CV & cover letter generator optimized for ATS",
+          description:
+            "Full SaaS: AI-generated CVs/letters, ATS keyword optimization, professional templates, PDF export, auth, Stripe billing. Stack: Next.js, React, TypeScript, Prisma, PostgreSQL, OpenAI, Tailwind, Vercel.",
+          tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI", "Stripe", "Tailwind"],
+          link: "https://cv-generator-gray-nine.vercel.app/",
+        },
+        {
+          id: "leadproof",
+          name: "LeadProof",
+          tagline: "Platform for verifying prospect journeys on websites",
+          description:
+            "B2B tool that audits, tracks and certifies user journeys — leak detection, heatmaps, session replay, reliability scoring, automated reports. Stack: Next.js, React, TypeScript, WebSockets, Canvas/WebGL, PostgreSQL, Vercel.",
+          tech: ["Next.js", "TypeScript", "WebSockets", "Canvas", "PostgreSQL", "Vercel"],
+          link: "",
+        },
+        {
+          id: "cvgen-video",
+          name: "CVGen Video Tool",
+          tagline: "AI-powered tech news video creation pipeline",
+          description:
+            "Automated workflow: tech watch → AI summary → script → TTS voiceover → video editing → multi-platform publishing. Queue orchestration, diffusion models, video APIs. Stack: Python, FastAPI, FFmpeg, Whisper, ElevenLabs, Celery, Redis, Docker.",
+          tech: ["Python", "FastAPI", "FFmpeg", "Whisper", "ElevenLabs", "Celery", "Redis", "Docker"],
+          link: "",
+        },
+        {
+          id: "recoverflow",
+          name: "Recoverflow",
+          tagline: "Real project — additional info to be added.",
+          description:
+            "Searching available information in project files and resources to build the complete profile.",
+          tech: [],
+          link: "",
+        },
+        {
+          id: "chronos",
+          name: "Chronos",
+          tagline: "Real project — additional info to be added.",
+          description:
+            "Analyzing available information in project files and resources to build the complete profile.",
+          tech: [],
+          link: "",
+        },
+      ],
+    },
+    experience: {
+      title: "Experience",
+      subtitle: "Key milestones, learnings and achievements",
+      timeline: [
+        {
+          year: "2027 (planned)",
+          title: "LeadProof — Product development",
+          role: "SaaS project in development",
+          description: "Designing a platform to help businesses detect technical issues that prevent websites from reliably collecting commercial inquiries. Deployment planned for January 2027.",
+        },
+        {
+          year: "July 2026",
+          title: "CVGen — AI CV Generator",
+          role: "Creator & Developer",
+          description: "Created and deployed an AI-assisted CV and cover letter generation platform, with a focus on ATS compatibility.",
+        },
+        {
+          year: "April 2026",
+          title: "RecoverFlow",
+          role: "Project Creator",
+          description: "Development of a project focused on failed payment recovery and automated follow-ups.",
+        },
+        {
+          year: "March 2026",
+          title: "Chronos — Coastal analysis",
+          role: "Creator & Developer",
+          description: "Developed a Python and Streamlit application using Sentinel-2 satellite imagery to analyze coastlines and produce geospatial visualizations.",
+        },
+        {
+          year: "Ongoing",
+          title: "Second-year Bachelor's degree in Artificial Intelligence",
+          role: "Student — IPNET Institute of Technology",
+          description: "Studies focused on artificial intelligence, programming and the design of technological solutions.",
+        },
+      ],
+    },
+    lab: {
+      title: "ELPROSPITO DIGITAL LAB",
+      subtitle: "Visual explorations, 3D interactions, AI demos",
+      experiments: [
+        {
+          id: "particles",
+          name: "Particle Field",
+          description: "Animated Canvas 2D particle field with glowing connections and cursor interaction.",
+        },
+        {
+          id: "grid3d",
+          name: "Deformable 3D Grid",
+          description: "Animated 3D geometric composition built with CSS and Framer Motion.",
+        },
+        {
+          id: "ai-demo",
+          name: "Local AI Demo",
+          description: "Interactive demo with predefined answers about development and technology.",
+        },
+      ],
+      comingSoon: "More experiments coming…",
+    },
+    contact: {
+      title: "Contact",
+      subtitle: "Let's discuss your project",
+      description:
+        "Have an idea, a project or an opportunity? I'm open to collaborations, freelance missions, partnerships or simple conversations.",
+      form: {
+        name: "Your name",
+        email: "Your email",
+        subject: "Subject",
+        message: "Your message",
+        send: "Send",
+        sending: "Sending…",
+        success: "Message sent! I'll get back to you shortly.",
+        error: "An error occurred. Please try again or email me directly.",
+        validation: {
+          nameRequired: "Name is required",
+          emailRequired: "Email is required",
+          emailInvalid: "Invalid email format",
+          subjectRequired: "Subject is required",
+          messageRequired: "Message is required",
+          messageMin: "Message must be at least 20 characters",
+        },
+      },
+      email: {
+        label: "My email",
+        copy: "Copy",
+        copied: "Copied!",
+        copyLabel: "Copy the email address",
+        copiedLabel: "Copied",
+      },
+      socials: "Find me also on:",
+    },
+    footer: {
+      rights: "All rights reserved.",
+      madeWith: "Built with",
+      by: "by",
+      signature: "Built with curiosity, creativity & technology.",
+    },
+  },
+} as const;
+
+export function getDictionary(locale: Locale) {
+  return dictionary[locale];
+}
+
+
+
+
+

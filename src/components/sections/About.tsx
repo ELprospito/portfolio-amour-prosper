@@ -3,97 +3,66 @@
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nContext";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { useRef } from "react";
-import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 export function About() {
   const { dict } = useI18n();
-  const t = dict;
-
-  // Stats dérivées du contenu réel (aucun chiffre inventé)
-  const projectCount: number = projects.length;
-  const techCount: number = Object.keys(t.skills.items).length;
-  const domainCount: number = Object.keys(t.skills.categories).length;
-
-  const stats = [
-    { value: String(projectCount), label: projectCount === 1 ? t.about.singleProject : t.about.multipleProjects },
-    { value: String(techCount), label: t.about.technologies },
-    { value: String(domainCount), label: t.about.domains },
-  ];
+  const t = dict.about;
+  const onlineCount = projects.filter((p) => p.status === "En ligne").length;
 
   return (
-    <section id="about" className="relative pb-24 lg:pb-32 scroll-mt-24">
+    <section id="about" className="relative scroll-mt-24 pb-24 lg:pb-32">
       <SectionHeader id="about" index="01" />
-      <div className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        {/* Texte éditorial */}
-        <div>
-          {t.about.description.map((p: string, i: number) => (
+
+      <div className="mx-auto grid max-w-6xl gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-16">
+        <div className="space-y-6 lg:col-span-7">
+          {t.description.map((paragraph: string, i: number) => (
             <motion.p
               key={i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className="text-mist leading-relaxed text-lg mb-6"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className={
+                i === 0
+                  ? "text-xl leading-relaxed text-pearl md:text-2xl"
+                  : "text-base leading-relaxed text-mist md:text-lg"
+              }
             >
-              {p}
+              {paragraph}
             </motion.p>
           ))}
         </div>
 
-        {/* Stats + philosophie */}
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: i * 0.1 }}
-                className="glass-strong rounded-xl p-6 border border-white/10 text-center"
-              >
-                <div className="text-4xl font-display font-bold text-gold">{s.value}</div>
-                <div className="mt-2 text-sm text-mist">{s.label}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass rounded-2xl p-6 border border-white/10"
-          >
-            <h3 className="text-lg font-display font-semibold text-pearl mb-2">
-              {t.about.philosophy}
-            </h3>
-            <p className="text-mist text-sm leading-relaxed">{t.about.philosophyDesc}</p>
-          </motion.div>
-
-          {/* Centres d'intérêt */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass rounded-2xl p-6 border border-white/10"
-          >
-            <h3 className="text-lg font-display font-semibold text-pearl mb-4">
-              Centres d'intérêt
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {profile.interests.map((interest, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-full border border-white/10 bg-carbon/60 text-xs font-medium text-mist"
-                >
-                  {interest}
-                </span>
-              ))}
+        <aside className="space-y-10 lg:col-span-5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-y border-white/[0.07] py-8">
+            <div>
+              <dd className="font-display text-5xl font-semibold text-pearl">
+                {projects.length}
+              </dd>
+              <dt className="mt-2 text-sm text-mist">{t.projectsLabel}</dt>
             </div>
-          </motion.div>
-        </div>
+            <div>
+              <dd className="font-display text-5xl font-semibold text-gold">{onlineCount}</dd>
+              <dt className="mt-2 text-sm text-mist">{t.onlineLabel}</dt>
+            </div>
+            <div className="col-span-2">
+              <dt className="eyebrow !text-dim">{t.education}</dt>
+              <dd className="mt-2 text-pearl">{t.educationValue}</dd>
+              <dd className="text-sm text-mist">{t.schoolValue}</dd>
+            </div>
+          </dl>
+
+          <blockquote className="border-l border-gold/60 pl-5">
+            <p className="eyebrow mb-3">{t.philosophy}</p>
+            <p className="text-base leading-relaxed text-pearl">{t.philosophyDesc}</p>
+          </blockquote>
+
+          <div>
+            <p className="eyebrow mb-3 !text-dim">{t.interestsLabel}</p>
+            <p className="text-sm leading-relaxed text-mist">{t.interests.join(" · ")}</p>
+          </div>
+        </aside>
       </div>
     </section>
   );
