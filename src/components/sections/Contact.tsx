@@ -36,7 +36,7 @@ export function Contact() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       newErrors.email = t.contact.form.validation.emailInvalid;
     if (!form.subject.trim()) newErrors.subject = t.contact.form.validation.subjectRequired;
-    if (!form.message.trim() || form.message.length < 20)
+    if (!form.message.trim() || form.message.trim().length < 20)
       newErrors.message = t.contact.form.validation.messageMin;
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -83,23 +83,23 @@ export function Contact() {
         </div>
 
         {/* Formulaire */}
-        <form onSubmit={handleSubmit} className="mt-8 glass rounded-2xl p-8 border border-white/10 space-y-6 max-w-md">
+        <form onSubmit={handleSubmit} className="mt-8 glass w-full max-w-xl mx-auto rounded-2xl p-5 sm:p-8 border border-white/10 space-y-7">
           {errors.name && <p className="text-red-dim text-xs">{errors.name}</p>}
           {errors.email && <p className="text-red-dim text-xs">{errors.email}</p>}
           {errors.subject && <p className="text-red-dim text-xs">{errors.subject}</p>}
           {errors.message && <p className="text-red-dim text-xs">{errors.message}</p>}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-sm text-mist mb-2">
                 {t.contact.form.name}
               </label>
               <input
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value.trim() })}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder={t.contact.form.name}
                 required
-                className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+                className="block w-full min-w-0 rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-[#D4AF37] transition-colors"
               />
             </div>
             <div>
@@ -108,11 +108,11 @@ export function Contact() {
               </label>
               <input
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value.trim() })}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="votre@email.com"
                 type="email"
                 required
-                className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+                className="block w-full min-w-0 rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-[#D4AF37] transition-colors"
               />
             </div>
           </div>
@@ -123,10 +123,10 @@ export function Contact() {
             </label>
             <input
               value={form.subject}
-              onChange={(e) => setForm({ ...form, subject: e.target.value.trim() })}
+              onChange={(e) => setForm({ ...form, subject: e.target.value })}
               placeholder={t.contact.form.subject}
               required
-              className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft"
+              className="block w-full min-w-0 rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
           </div>
 
@@ -136,11 +136,11 @@ export function Contact() {
             </label>
             <textarea
               value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value.trim() })}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
               placeholder={t.contact.form.message}
               rows={4}
               required
-              className="w-full rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-violet-soft resize-none"
+              className="block w-full min-w-0 rounded-lg border border-white/10 bg-carbon/60 px-4 py-3 text-pearl placeholder:text-dim focus:outline-none focus:border-[#D4AF37] transition-colors resize-y min-h-36"
             />
           </div>
 
@@ -221,5 +221,6 @@ export function Contact() {
     </section>
   );
 }
+
 
 
